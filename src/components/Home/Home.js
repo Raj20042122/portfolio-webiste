@@ -23,7 +23,6 @@ function Home() {
         <div className="hero-grid">
           <div className="hero-copy">
             <div className="hero-kicker">
-              <span className="hero-kicker-dot" aria-hidden="true" />
               <span>B.Tech CSE &apos;27</span>
               <span className="hero-kicker-sep" aria-hidden="true">·</span>
               <span>{PROFILE.status}</span>

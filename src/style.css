@@ -420,14 +420,6 @@
   margin-bottom: 1.35rem;
 }
 
-.hero-kicker-dot {
-  width: 6px;
-  height: 6px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  background: var(--green);
-}
-
 .hero-kicker-sep {
   opacity: 0.45;
 }
