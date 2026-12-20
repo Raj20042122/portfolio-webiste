@@ -52,147 +52,147 @@ function ContactSection() {
   };
 
   return (
-    <section id="contact" className="band">
+    <section id="contact" className="section">
       <div className="wrap">
         <Reveal>
-          <div className="band-head">
-            <span className="band-label">Contact</span>
-            <div>
-              <h2 className="band-title">
-                Get in <em>touch</em>
-              </h2>
-              <p className="band-desc">
-                Available for software engineering, frontend, and DevOps roles or project collaborations.
-              </p>
-            </div>
-          </div>
-        </Reveal>
-
-        <Reveal delay={50}>
-          <div className="contact-layout">
-            <div className="contact-rows">
-              <div className="contact-row">
-                <div>
-                  <span className="contact-row-key">Email</span>
-                  <a href={`mailto:${PROFILE.email}`} className="contact-row-val">
-                    {PROFILE.email}
-                  </a>
-                </div>
-                <button type="button" onClick={copyEmail} className="copy-btn">
-                  {copied ? <FiCheck size={12} /> : <FiCopy size={12} />}
-                  <span>{copied ? "Copied" : "Copy"}</span>
-                </button>
-              </div>
-
-              <div className="contact-row">
-                <div>
-                  <span className="contact-row-key">Phone</span>
-                  <a href={`tel:${PROFILE.phone.replace(/\s+/g, "")}`} className="contact-row-val">
-                    {PROFILE.phone}
-                  </a>
-                </div>
-              </div>
-
-              <div className="contact-row">
-                <div>
-                  <span className="contact-row-key">LinkedIn</span>
-                  <a
-                    href={PROFILE.linkedinUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="contact-row-val"
-                  >
-                    linkedin.com/in/pratush-raj
-                  </a>
-                </div>
-                <FiArrowUpRight size={15} style={{ color: "var(--ink-muted)" }} />
-              </div>
-
-              <div className="contact-row">
-                <div>
-                  <span className="contact-row-key">GitHub</span>
-                  <a
-                    href={PROFILE.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="contact-row-val"
-                  >
-                    github.com/{PROFILE.githubUsername}
-                  </a>
-                </div>
-                <FiArrowUpRight size={15} style={{ color: "var(--ink-muted)" }} />
-              </div>
-            </div>
-
-            <form className="flat-form" onSubmit={onSubmit} noValidate>
-              <div className="flat-row-2">
-                <div className="field">
-                  <label htmlFor="c-name">Name</label>
-                  <input
-                    id="c-name"
-                    name="name"
-                    type="text"
-                    placeholder="Your name"
-                    value={form.name}
-                    onChange={onChange}
-                    autoComplete="name"
-                    required
-                  />
-                </div>
-                <div className="field">
-                  <label htmlFor="c-email">Email</label>
-                  <input
-                    id="c-email"
-                    name="email"
-                    type="email"
-                    placeholder="you@example.com"
-                    value={form.email}
-                    onChange={onChange}
-                    autoComplete="email"
-                    required
-                  />
-                </div>
-              </div>
-
-              <div className="field">
-                <label htmlFor="c-subject">Subject</label>
-                <input
-                  id="c-subject"
-                  name="subject"
-                  type="text"
-                  placeholder="Optional"
-                  value={form.subject}
-                  onChange={onChange}
-                />
-              </div>
-
-              <div className="field">
-                <label htmlFor="c-message">Message</label>
-                <textarea
-                  id="c-message"
-                  name="message"
-                  placeholder="Write a short note..."
-                  value={form.message}
-                  onChange={onChange}
-                  required
-                />
-              </div>
-
-              {msg.text && (
-                <div role="status" className={`form-msg ${msg.type}`}>
-                  {msg.text}
-                </div>
-              )}
-
+          <div className="contact-shell">
+            <div className="contact-side">
               <div>
-                <button type="submit" className="btn btn-solid">
-                  Send message
-                </button>
+                <span className="sec-eyebrow">Contact</span>
+                <h2 className="sec-title">
+                  Get in <em>touch</em>
+                </h2>
+                <p className="sec-desc">
+                  Open to software engineering, frontend, and DevOps roles or project collaborations.
+                </p>
               </div>
-              <p className="form-note">
-                Submitting opens your default mail app addressed to {PROFILE.email}.
-              </p>
-            </form>
+
+              <div className="contact-rows">
+                <div className="contact-row">
+                  <div>
+                    <span className="contact-row-key">Email</span>
+                    <a href={`mailto:${PROFILE.email}`} className="contact-row-val">
+                      {PROFILE.email}
+                    </a>
+                  </div>
+                  <button type="button" onClick={copyEmail} className="copy-btn">
+                    {copied ? <FiCheck size={12} /> : <FiCopy size={12} />}
+                    <span>{copied ? "Copied" : "Copy"}</span>
+                  </button>
+                </div>
+
+                <div className="contact-row">
+                  <div>
+                    <span className="contact-row-key">Phone</span>
+                    <a href={`tel:${PROFILE.phone.replace(/\s+/g, "")}`} className="contact-row-val">
+                      {PROFILE.phone}
+                    </a>
+                  </div>
+                </div>
+
+                <div className="contact-row">
+                  <div>
+                    <span className="contact-row-key">LinkedIn</span>
+                    <a
+                      href={PROFILE.linkedinUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="contact-row-val"
+                    >
+                      linkedin.com/in/pratush-raj
+                    </a>
+                  </div>
+                  <FiArrowUpRight size={15} style={{ color: "var(--ink-muted)" }} />
+                </div>
+
+                <div className="contact-row">
+                  <div>
+                    <span className="contact-row-key">GitHub</span>
+                    <a
+                      href={PROFILE.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="contact-row-val"
+                    >
+                      github.com/{PROFILE.githubUsername}
+                    </a>
+                  </div>
+                  <FiArrowUpRight size={15} style={{ color: "var(--ink-muted)" }} />
+                </div>
+              </div>
+            </div>
+
+            <div className="contact-form-wrap">
+              <form className="flat-form" onSubmit={onSubmit} noValidate>
+                <div className="flat-row-2">
+                  <div className="field">
+                    <label htmlFor="c-name">Name</label>
+                    <input
+                      id="c-name"
+                      name="name"
+                      type="text"
+                      placeholder="Your name"
+                      value={form.name}
+                      onChange={onChange}
+                      autoComplete="name"
+                      required
+                    />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="c-email">Email</label>
+                    <input
+                      id="c-email"
+                      name="email"
+                      type="email"
+                      placeholder="you@example.com"
+                      value={form.email}
+                      onChange={onChange}
+                      autoComplete="email"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div className="field">
+                  <label htmlFor="c-subject">Subject</label>
+                  <input
+                    id="c-subject"
+                    name="subject"
+                    type="text"
+                    placeholder="Optional"
+                    value={form.subject}
+                    onChange={onChange}
+                  />
+                </div>
+
+                <div className="field">
+                  <label htmlFor="c-message">Message</label>
+                  <textarea
+                    id="c-message"
+                    name="message"
+                    placeholder="Write a short note..."
+                    value={form.message}
+                    onChange={onChange}
+                    required
+                  />
+                </div>
+
+                {msg.text && (
+                  <div role="status" className={`form-msg ${msg.type}`}>
+                    {msg.text}
+                  </div>
+                )}
+
+                <div>
+                  <button type="submit" className="btn btn-solid">
+                    Send message
+                  </button>
+                </div>
+                <p className="form-note">
+                  Opens your default email client addressed to {PROFILE.email}.
+                </p>
+              </form>
+            </div>
           </div>
         </Reveal>
       </div>

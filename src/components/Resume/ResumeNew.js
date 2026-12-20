@@ -27,10 +27,10 @@ function ResumeNew() {
         <Reveal>
           <div className="resume-top">
             <div>
-              <span className="band-label" style={{ display: "block", marginBottom: "0.65rem" }}>
+              <span className="sec-eyebrow" style={{ display: "block", marginBottom: "0.5rem" }}>
                 Curriculum Vitae
               </span>
-              <h1 className="band-title" style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}>
+              <h1 className="sec-title" style={{ fontSize: "clamp(2rem, 4vw, 2.85rem)" }}>
                 {PROFILE.fullName}&apos;s <em>resume</em>
               </h1>
             </div>

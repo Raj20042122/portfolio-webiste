@@ -1,50 +1,59 @@
 import React from "react";
 import Reveal from "../Reveal";
-import portraitImg from "../../Assets/avatar..png";
-import { PROFILE } from "../../data/portfolioData";
+import { ACHIEVEMENTS, CERTIFICATIONS, PROFILE } from "../../data/portfolioData";
 
 function AboutSection() {
   return (
-    <section id="about" className="band">
+    <section id="about" className="section section-alt">
       <div className="wrap">
         <Reveal>
-          <div className="band-head">
-            <span className="band-label">About</span>
-            <h2 className="band-title">
-              Background &amp; <em>focus</em>
-            </h2>
-          </div>
-        </Reveal>
-
-        <Reveal delay={50}>
-          <div className="about-layout">
-            <figure className="portrait-box">
-              <img src={portraitImg} alt="Pratush Raj" loading="lazy" />
-              <figcaption className="portrait-meta">
-                <span>{PROFILE.fullName}</span>
-                <span>2023–2027</span>
-              </figcaption>
-            </figure>
-
-            <div className="about-prose">
-              {PROFILE.aboutParagraphs.map((text, i) => (
-                <p key={i}>{text}</p>
-              ))}
-              <blockquote className="about-quote">&ldquo;{PROFILE.quote}&rdquo;</blockquote>
+          <div className="sec-header">
+            <div className="sec-header-main">
+              <span className="sec-eyebrow">About</span>
+              <h2 className="sec-title">
+                Background &amp; <em>recognition</em>
+              </h2>
             </div>
           </div>
         </Reveal>
 
-        <Reveal delay={90}>
-          <div className="facts-bar" aria-label="Highlights">
-            {PROFILE.highlights.map((item) => (
-              <div key={item.label} className="fact-cell">
-                <span className="fact-num">{item.value}</span>
-                <span className="fact-text">{item.label}</span>
+        <div className="about-bento">
+          <Reveal delay={40}>
+            <div className="about-card">
+              <div>
+                {PROFILE.aboutParagraphs.map((text, i) => (
+                  <p key={i}>{text}</p>
+                ))}
               </div>
-            ))}
-          </div>
-        </Reveal>
+              <blockquote className="about-quote">&ldquo;{PROFILE.quote}&rdquo;</blockquote>
+            </div>
+          </Reveal>
+
+          <Reveal delay={90}>
+            <div className="cred-stack">
+              {CERTIFICATIONS.map((cert) => (
+                <div key={cert.title} className="cred-card">
+                  <div className="cred-top">
+                    <span>{cert.issuer} · Certified</span>
+                    <span className="cred-date">{cert.date}</span>
+                  </div>
+                  <div className="cred-title">{cert.title}</div>
+                  <p className="cred-sub">{cert.badge}</p>
+                </div>
+              ))}
+              {ACHIEVEMENTS.map((item) => (
+                <div key={item.title} className="cred-card">
+                  <div className="cred-top">
+                    <span>Recognition</span>
+                    <span className="cred-date">{item.badge}</span>
+                  </div>
+                  <div className="cred-title">{item.title}</div>
+                  <p className="cred-sub">{item.description}</p>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

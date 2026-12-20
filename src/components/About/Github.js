@@ -7,14 +7,16 @@ import { PROFILE } from "../../data/portfolioData";
 
 function Github() {
   return (
-    <section id="github" className="band">
+    <section id="github" className="section section-alt">
       <div className="wrap">
         <Reveal>
-          <div className="band-head">
-            <span className="band-label">Activity</span>
-            <h2 className="band-title">
-              GitHub <em>contributions</em>
-            </h2>
+          <div className="sec-header">
+            <div className="sec-header-main">
+              <span className="sec-eyebrow">Activity</span>
+              <h2 className="sec-title">
+                GitHub <em>contributions</em>
+              </h2>
+            </div>
           </div>
         </Reveal>
 

@@ -25,47 +25,42 @@ function Projects({ standalone = false }) {
   return (
     <section
       id="projects"
-      className="band"
-      style={standalone ? { paddingTop: "calc(var(--nav-h) + 3.5rem)", borderTop: "none" } : undefined}
+      className="section section-alt"
+      style={standalone ? { paddingTop: "calc(var(--nav-h) + 3.25rem)", borderTop: "none" } : undefined}
     >
       <div className="wrap">
         <Reveal>
-          <div className="band-head">
-            <span className="band-label">Selected Work</span>
-            <div>
-              <h2 className="band-title">
+          <div className="sec-header">
+            <div className="sec-header-main">
+              <span className="sec-eyebrow">Selected Work</span>
+              <h2 className="sec-title">
                 Projects I&apos;ve <em>shipped</em>
               </h2>
-              <p className="band-desc">
-                Production deployments, full-stack applications, and student-led products built from scratch.
+              <p className="sec-desc">
+                Full-stack deployments, student-led platforms, and web applications built end to end.
               </p>
+            </div>
+
+            <div className="filter-tabs" role="tablist" aria-label="Filter projects">
+              {FILTERS.map((f) => (
+                <button
+                  key={f}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeFilter === f}
+                  className={`filter-tab ${activeFilter === f ? "is-active" : ""}`}
+                  onClick={() => setActiveFilter(f)}
+                >
+                  {f}
+                </button>
+              ))}
             </div>
           </div>
         </Reveal>
 
-        <div className="filter-bar">
-          <div className="filter-tabs" role="tablist" aria-label="Filter projects">
-            {FILTERS.map((f) => (
-              <button
-                key={f}
-                type="button"
-                role="tab"
-                aria-selected={activeFilter === f}
-                className={`filter-tab ${activeFilter === f ? "is-active" : ""}`}
-                onClick={() => setActiveFilter(f)}
-              >
-                {f}
-              </button>
-            ))}
-          </div>
-          <span className="filter-count">
-            {filtered.length} / {PROJECTS.length}
-          </span>
-        </div>
-
-        <div className="projects-stack">
+        <div className="projects-grid">
           {filtered.map((project, i) => (
-            <Reveal key={project.id} delay={i * 45}>
+            <Reveal key={project.id} delay={i * 40}>
               <ProjectCards project={project} />
             </Reveal>
           ))}

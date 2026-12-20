@@ -60,39 +60,46 @@ const ICONS = {
 
 function Techstack() {
   return (
-    <section id="skills" className="band">
+    <section id="skills" className="section">
       <div className="wrap">
         <Reveal>
-          <div className="band-head">
-            <span className="band-label">Stack</span>
-            <div>
-              <h2 className="band-title">
-                Technical <em>skills</em>
+          <div className="sec-header">
+            <div className="sec-header-main">
+              <span className="sec-eyebrow">Tech Stack</span>
+              <h2 className="sec-title">
+                Skills &amp; <em>tooling</em>
               </h2>
-              <p className="band-desc">
-                Languages, frameworks, cloud infrastructure, and CS fundamentals I work with day to day.
+              <p className="sec-desc">
+                Languages, frontend engineering, backend APIs, cloud &amp; DevOps automation, and computer science fundamentals.
               </p>
             </div>
           </div>
         </Reveal>
 
-        <Reveal delay={40}>
-          <div className="spec-table">
-            {SKILL_CATEGORIES.map((cat) => (
-              <div key={cat.id} className="spec-row">
-                <span className="spec-row-key">{cat.title}</span>
-                <div className="spec-row-vals">
+        <div className="skills-bento">
+          {SKILL_CATEGORIES.map((cat, idx) => (
+            <Reveal
+              key={cat.id}
+              delay={idx * 45}
+              className={cat.id === "cloud" ? "span-4" : ""}
+            >
+              <div className="s-card">
+                <div className="s-card-head">
+                  <h3 className="s-card-title">{cat.title}</h3>
+                  <span className="s-card-idx">{cat.index}</span>
+                </div>
+                <div className="s-list">
                   {cat.skills.map((skill) => (
-                    <span key={skill} className="spec-val">
+                    <span key={skill} className="s-item">
                       {ICONS[skill]}
                       <span>{skill}</span>
                     </span>
                   ))}
                 </div>
               </div>
-            ))}
-          </div>
-        </Reveal>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );
