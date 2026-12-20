@@ -1,84 +1,84 @@
-import React from "react";
-import { Container, Row, Col } from "react-bootstrap";
-import ProjectCard from "./ProjectCards";
-import Particle from "../Particle";
-import portfolio from "../../Assets/Projects/portfolio.png";
-import chatbot from "../../Assets/Projects/chatbot.png";
-import ums from "../../Assets/Projects/ums.png";
-import eventviewz from "../../Assets/Projects/eventviewz.png";
+import React, { useMemo, useState } from "react";
+import Reveal from "../Reveal";
+import ProjectCards from "./ProjectCards";
+import { PROJECTS } from "../../data/portfolioData";
 
+const FILTERS = ["All", "Featured", "Web Apps", "MERN Stack"];
 
-function Projects() {
+function Projects({ standalone = false }) {
+  const [activeFilter, setActiveFilter] = useState("All");
+
+  const filteredProjects = useMemo(() => {
+    if (activeFilter === "All") return PROJECTS;
+    if (activeFilter === "Featured") return PROJECTS.filter((p) => p.featured);
+    if (activeFilter === "Web Apps") {
+      return PROJECTS.filter(
+        (p) => p.category.includes("Web App") || p.category.includes("Full-Stack") || p.category.includes("Personal")
+      );
+    }
+    if (activeFilter === "MERN Stack") {
+      return PROJECTS.filter((p) => p.category.includes("MERN"));
+    }
+    return PROJECTS;
+  }, [activeFilter]);
+
   return (
-    <Container fluid className="project-section">
-      <Particle />
-      <Container>
-        <h1 className="project-heading">
-          My Recent <strong className="purple">Works </strong>
-        </h1>
-        <p style={{ color: "white" }}>
-          Here are a few projects I've worked on.
-        </p>
-        <Row style={{ justifyContent: "center", paddingBottom: "10px" }}>
+    <section
+      id="projects"
+      className="pf-section"
+      style={standalone ? { paddingTop: "calc(var(--nav-height) + 3.5rem)" } : undefined}
+    >
+      <div className="pf-container">
+        <Reveal>
+          <div className="section-header" style={{ marginBottom: "2rem" }}>
+            <span className="section-eyebrow">03 / Selected Projects</span>
+            <h2 className="section-title">
+              Built to <span className="text-accent">solve real problems.</span>
+            </h2>
+            <p className="section-subtitle">
+              A selection of startup products, full-stack applications, and engineering experiments. Every link points directly to its verified live deployment or repository.
+            </p>
+          </div>
+        </Reveal>
 
-          <Col md={4} className="project-card">
-            <ProjectCard
-              imgPath={eventviewz}
-              isBlog={false}
-              title="EventViewz"
-              description="EventViewz is a web-based platform that helps users easily discover and explore events
-              happening around them. It allows organizers to create and manage events while users can browse event
-              listings, view details, and stay updated with upcoming activities. The platform focuses on improving
-              event visibility and simplifying event management through a clean and user-friendly interface."
-              ghLink="https://eventviewz.com/"
-              demoLink="https://eventviewz.com/"
-            />
-          </Col>
+        <Reveal delay={60}>
+          <div className="projects-toolbar">
+            <div className="filter-group" role="tablist" aria-label="Filter projects">
+              {FILTERS.map((filter) => (
+                <button
+                  key={filter}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeFilter === filter}
+                  className={`filter-btn ${activeFilter === filter ? "is-active" : ""}`}
+                  onClick={() => setActiveFilter(filter)}
+                >
+                  {filter}
+                </button>
+              ))}
+            </div>
+            <span className="project-note">
+              Showing {filteredProjects.length} of {PROJECTS.length} projects
+            </span>
+          </div>
+        </Reveal>
 
-          <Col md={4} className="project-card">
-            <ProjectCard
-              imgPath={ums}
-              isBlog={false}
-              title="UMS - (University Management System)"
-              description="UMS for College Students is a user-friendly University Management System designed
-              to help students easily track their attendance, view daily timetables, access important announcements,
-              and stay informed about teachers' leaves. The system streamlines academic management, enhancing student
-              engagement and organization for a better campus experience."
-              ghLink="https://github.com/Raj20042122/Website-UMS.git"
-              demoLink="https://website-ums.vercel.app/"
-            />
-          </Col>
-
-          <Col md={4} className="project-card">
-            <ProjectCard
-              imgPath={chatbot}
-              isBlog={false}
-              title="Financial Chatbot"
-              description="Financial Chatbot is an intelligent assistant designed to help users manage their finances
-              effortlessly. It tracks spending, offers personalized financial advice, and guides users toward achieving
-              their money management goals. With a friendly and interactive interface, it makes financial planning simple 
-              and accessible for everyone."
-              ghLink="https://github.com/Raj20042122/Website-ChatBot.git"
-              demoLink="https://website-chat-bot-two.vercel.app/"              
-            />
-          </Col>
-
-          <Col md={4} className="project-card">
-            <ProjectCard
-              imgPath={portfolio}
-              isBlog={false}
-              title="Portfolio Website"
-              description="This portfolio website showcases my CV, skills, projects, and experience as a web developer.
-              It’s designed to highlight my professional journey and make it easy for potential employers or clients to
-              learn about my work and capabilities."
-              ghLink="https://github.com/Raj20042122/Website-Portfolio.git"
-              demoLink="https://website-portfolio-raj20042122s-projects.vercel.app/"
-            />
-          </Col>
-
-        </Row>
-      </Container>
-    </Container>
+        <div className="projects-grid">
+          {filteredProjects.map((project, index) => (
+            <Reveal
+              key={project.id}
+              delay={index * 60}
+              className={activeFilter === "All" && index === 0 ? "is-wide-wrapper" : ""}
+            >
+              <ProjectCards
+                project={project}
+                isWide={activeFilter === "All" && index === 0}
+              />
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 

@@ -1,110 +1,155 @@
-import React, { useState } from "react";
-import Navbar from "react-bootstrap/Navbar";
-import Nav from "react-bootstrap/Nav";
-import Container from "react-bootstrap/Container";
-import logo from "../Assets/logo.png";
-import Button from "react-bootstrap/Button";
-import { Link } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { FaGithub } from "react-icons/fa";
-
-import {
-  AiOutlineHome,
-  AiOutlineFundProjectionScreen,
-  AiOutlineUser,
-} from "react-icons/ai";
-
-import { CgFileDocument } from "react-icons/cg";
+import { HiOutlineMenuAlt3, HiOutlineX } from "react-icons/hi";
+import logo from "../Assets/logo.png";
+import { PROFILE } from "../data/portfolioData";
 
 function NavBar() {
-  const [expand, updateExpanded] = useState(false);
-  const [navColour, updateNavbar] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
+  const location = useLocation();
+  const navigate = useNavigate();
 
-  function scrollHandler() {
-    if (window.scrollY >= 20) {
-      updateNavbar(true);
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY >= 24);
+
+      if (location.pathname === "/") {
+        const sections = ["home", "about", "skills", "projects", "journey", "github", "contact"];
+        const scrollPos = window.scrollY + 180;
+        let current = "home";
+        for (const id of sections) {
+          const el = document.getElementById(id);
+          if (el && el.offsetTop <= scrollPos) {
+            current = id;
+          }
+        }
+        setActiveSection(current);
+      }
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname, location.hash]);
+
+  const handleSectionLink = (event, sectionId) => {
+    event.preventDefault();
+    setMenuOpen(false);
+
+    if (location.pathname === "/") {
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     } else {
-      updateNavbar(false);
+      navigate(`/#${sectionId}`);
     }
-  }
+  };
 
-  window.addEventListener("scroll", scrollHandler);
+  const isHomeActive = location.pathname === "/" && activeSection === "home";
+  const isAboutActive =
+    location.pathname === "/about" ||
+    (location.pathname === "/" &&
+      ["about", "skills", "journey", "github"].includes(activeSection));
+  const isProjectsActive =
+    location.pathname === "/project" || (location.pathname === "/" && activeSection === "projects");
+  const isResumeActive = location.pathname === "/resume";
 
   return (
-    <Navbar
-      expanded={expand}
-      fixed="top"
-      expand="md"
-      className={navColour ? "sticky" : "navbar"}
-    >
-      <Container>
-        <Navbar.Brand href="/" className="d-flex">
-          <img src={logo} className="img-fluid logo" alt="brand" />
-        </Navbar.Brand>
-        <Navbar.Toggle
-          aria-controls="responsive-navbar-nav"
-          onClick={() => {
-            updateExpanded(expand ? false : "expanded");
+    <header className={`pf-header ${scrolled ? "is-scrolled" : ""}`}>
+      <div className="pf-container pf-nav-inner">
+        <Link
+          to="/"
+          className="pf-brand"
+          aria-label="Raj Portfolio Home"
+          onClick={(e) => {
+            if (location.pathname === "/") {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
           }}
         >
-          <span></span>
-          <span></span>
-          <span></span>
-        </Navbar.Toggle>
-        <Navbar.Collapse id="responsive-navbar-nav">
-          <Nav className="ms-auto" defaultActiveKey="#home">
-            <Nav.Item>
-              <Nav.Link as={Link} to="/" onClick={() => updateExpanded(false)}>
-                <AiOutlineHome style={{ marginBottom: "2px" }} /> Home
-              </Nav.Link>
-            </Nav.Item>
+          <img src={logo} alt="RJ monogram logo" className="pf-brand-logo" />
+          <span>
+            Raj<span className="pf-brand-dot">.</span>
+          </span>
+        </Link>
 
-            <Nav.Item>
-              <Nav.Link
-                as={Link}
-                to="/about"
-                onClick={() => updateExpanded(false)}
-              >
-                <AiOutlineUser style={{ marginBottom: "2px" }} /> About
-              </Nav.Link>
-            </Nav.Item>
+        <button
+          type="button"
+          className="pf-nav-toggle"
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={menuOpen}
+          aria-controls="primary-navigation"
+          onClick={() => setMenuOpen((prev) => !prev)}
+        >
+          {menuOpen ? <HiOutlineX size={22} /> : <HiOutlineMenuAlt3 size={22} />}
+        </button>
 
-            <Nav.Item>
-              <Nav.Link
-                as={Link}
-                to="/project"
-                onClick={() => updateExpanded(false)}
+        <nav
+          id="primary-navigation"
+          aria-label="Primary navigation"
+          className={`pf-nav-menu ${menuOpen ? "is-open" : ""}`}
+        >
+          <ul className="pf-nav-links">
+            <li>
+              <a
+                href="/#home"
+                className={`pf-nav-link ${isHomeActive ? "is-active" : ""}`}
+                onClick={(e) => handleSectionLink(e, "home")}
               >
-                <AiOutlineFundProjectionScreen
-                  style={{ marginBottom: "2px" }}
-                />{" "}
+                Home
+              </a>
+            </li>
+            <li>
+              <a
+                href="/#about"
+                className={`pf-nav-link ${isAboutActive ? "is-active" : ""}`}
+                onClick={(e) => handleSectionLink(e, "about")}
+              >
+                About
+              </a>
+            </li>
+            <li>
+              <a
+                href="/#projects"
+                className={`pf-nav-link ${isProjectsActive ? "is-active" : ""}`}
+                onClick={(e) => handleSectionLink(e, "projects")}
+              >
                 Projects
-              </Nav.Link>
-            </Nav.Item>
-
-            <Nav.Item>
-              <Nav.Link
-                as={Link}
+              </a>
+            </li>
+            <li>
+              <Link
                 to="/resume"
-                onClick={() => updateExpanded(false)}
+                className={`pf-nav-link ${isResumeActive ? "is-active" : ""}`}
               >
-                <CgFileDocument style={{ marginBottom: "2px" }} /> Resume
-              </Nav.Link>
-            </Nav.Item>
-            
-            <Nav.Item className="fork-btn">
-              <Button
-                href="https://github.com/Raj20042122"
+                Resume
+              </Link>
+            </li>
+            <li>
+              <a
+                href={PROFILE.githubUrl}
                 target="_blank"
-                className="fork-btn-inner"
+                rel="noopener noreferrer"
+                className="pf-github-btn"
+                aria-label="Visit Raj's GitHub profile"
               >
-                <FaGithub style={{ fontSize: "1.3em" }} />
-              </Button>
-            </Nav.Item>
-
-          </Nav>
-        </Navbar.Collapse>
-      </Container>
-    </Navbar>
+                <FaGithub size={16} />
+                <span>GitHub</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
   );
 }
 
