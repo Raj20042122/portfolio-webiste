@@ -549,36 +549,15 @@
   background: rgba(167, 139, 250, 0.06);
 }
 
-.dossier-photo-wrap {
-  position: relative;
-  height: 274px;
-  overflow: hidden;
-  background: #141021;
-}
-
-.dossier-photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 6%;
-  filter: contrast(1.04) saturate(0.92);
-}
-
-.dossier-photo-fade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(16, 14, 23, 0) 62%, rgba(16, 14, 23, 0.94) 100%);
-  pointer-events: none;
-}
-
-.dossier-photo-caption {
-  position: absolute;
-  left: 1rem;
-  right: 1rem;
-  bottom: 0.85rem;
+.dossier-identity {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
+  align-items: center;
+  gap: 0.95rem;
+  padding: 1.4rem 1.15rem 1.15rem;
+  background:
+    radial-gradient(circle at 88% 15%, rgba(167, 139, 250, 0.14), transparent 55%),
+    rgba(255, 255, 255, 0.015);
+  border-bottom: 1px solid var(--line);
 }
 
 .dossier-name {
