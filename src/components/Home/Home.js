@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { FiArrowDownRight, FiArrowRight, FiArrowUpRight, FiDownload } from "react-icons/fi";
 import Type from "./Type";
 import ArchitectureVisual from "./ArchitectureVisual";
-import BrandLogo from "../BrandLogo";
+import portraitImg from "../../Assets/raj-portrait.jpg";
 import resumePdf from "../../Assets/Resume_raj.pdf";
 import { PROFILE } from "../../data/portfolioData";
 
@@ -100,11 +100,16 @@ function Home() {
 
             {panelTab === "overview" ? (
               <div className="dossier-overview">
-                <div className="dossier-identity">
-                  <BrandLogo size={42} />
-                  <div>
-                    <div className="dossier-name">{PROFILE.fullName}</div>
-                    <div className="dossier-loc">Software Developer · India (IST)</div>
+                <div className="dossier-photo-wrap">
+                  <img
+                    src={portraitImg}
+                    alt="Pratush Raj"
+                    className="dossier-photo"
+                  />
+                  <div className="dossier-photo-fade" aria-hidden="true" />
+                  <div className="dossier-photo-caption">
+                    <span className="dossier-name">{PROFILE.fullName}</span>
+                    <span className="dossier-loc">India · IST</span>
                   </div>
                 </div>
 
