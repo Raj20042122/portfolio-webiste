@@ -3,9 +3,10 @@ import { BrowserRouter as Router, Navigate, Route, Routes } from "react-router-d
 import Navbar from "./components/Navbar";
 import ScrollToTop from "./components/ScrollToTop";
 import Home from "./components/Home/Home";
-import AboutSection from "./components/About/AboutSection";
-import Techstack from "./components/About/Techstack";
 import Projects from "./components/Projects/Projects";
+import ArchitectureShowcase from "./components/Projects/ArchitectureShowcase";
+import Techstack from "./components/About/Techstack";
+import AboutSection from "./components/About/AboutSection";
 import Timeline from "./components/About/Timeline";
 import Github from "./components/About/Github";
 import ContactSection from "./components/Contact/ContactSection";
@@ -19,8 +20,9 @@ function LandingPage() {
     <>
       <Home />
       <Projects />
-      <Techstack />
+      <ArchitectureShowcase />
       <AboutSection />
+      <Techstack />
       <Timeline />
       <Github />
       <ContactSection />

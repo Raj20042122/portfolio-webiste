@@ -36,7 +36,7 @@ function ResumeNew() {
             </div>
 
             <div className="btn-row">
-              <a href={resumePdf} download="Resume_raj.pdf" className="btn btn-solid">
+              <a href={resumePdf} download="Resume_raj.pdf" className="btn btn-primary">
                 <FiDownload size={14} />
                 <span>Download PDF</span>
               </a>
@@ -58,7 +58,7 @@ function ResumeNew() {
             {pdfError ? (
               <div className="resume-msg">
                 <p>Inline preview isn&apos;t available in this browser.</p>
-                <a href={resumePdf} download="Resume_raj.pdf" className="btn btn-solid">
+                <a href={resumePdf} download="Resume_raj.pdf" className="btn btn-primary">
                   <FiDownload size={14} />
                   <span>Download Resume_raj.pdf</span>
                 </a>

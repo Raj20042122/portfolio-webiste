@@ -16,7 +16,7 @@ function NavBar() {
       setScrolled(window.scrollY > 16);
       if (location.pathname !== "/") return;
 
-      const ids = ["home", "projects", "skills", "about", "experience", "github", "contact"];
+      const ids = ["home", "projects", "architecture", "about", "skills", "experience", "github", "contact"];
       const y = window.scrollY + 180;
       let current = "home";
       for (const id of ids) {
@@ -92,7 +92,8 @@ function NavBar() {
               <a
                 href="/#projects"
                 className={`nav-link ${
-                  location.pathname === "/project" || (location.pathname === "/" && active === "projects")
+                  location.pathname === "/project" ||
+                  (location.pathname === "/" && ["projects", "architecture"].includes(active))
                     ? "is-active"
                     : ""
                 }`}

@@ -3,7 +3,7 @@ import Reveal from "../Reveal";
 import ProjectCards from "./ProjectCards";
 import { PROJECTS } from "../../data/portfolioData";
 
-const FILTERS = ["All", "Featured", "Full-Stack", "Web Apps"];
+const FILTERS = ["All", "Featured", "Full-stack Development", "Backend Engineering", "Cloud & DevOps"];
 
 function Projects({ standalone = false }) {
   const [activeFilter, setActiveFilter] = useState("All");
@@ -11,15 +11,7 @@ function Projects({ standalone = false }) {
   const filtered = useMemo(() => {
     if (activeFilter === "All") return PROJECTS;
     if (activeFilter === "Featured") return PROJECTS.filter((p) => p.featured);
-    if (activeFilter === "Full-Stack") {
-      return PROJECTS.filter((p) => p.category.includes("Full-Stack"));
-    }
-    return PROJECTS.filter(
-      (p) =>
-        p.category.includes("Web App") ||
-        p.category.includes("Personal") ||
-        p.category.includes("AI")
-    );
+    return PROJECTS.filter((p) => p.category === activeFilter);
   }, [activeFilter]);
 
   return (
@@ -32,16 +24,16 @@ function Projects({ standalone = false }) {
         <Reveal>
           <div className="sec-header">
             <div className="sec-header-main">
-              <span className="sec-eyebrow">Selected Work</span>
+              <span className="sec-eyebrow">Featured Projects</span>
               <h2 className="sec-title">
-                Projects I&apos;ve <em>shipped</em>
+                Systems &amp; apps I&apos;ve <em>shipped</em>
               </h2>
               <p className="sec-desc">
-                Full-stack deployments, student-led platforms, and web applications built end to end.
+                Real engineering projects covering frontend dashboards, REST APIs, database concurrency, and containerized cloud deployments.
               </p>
             </div>
 
-            <div className="filter-tabs" role="tablist" aria-label="Filter projects">
+            <div className="filter-tabs" role="tablist" aria-label="Filter projects by category">
               {FILTERS.map((f) => (
                 <button
                   key={f}
@@ -51,7 +43,11 @@ function Projects({ standalone = false }) {
                   className={`filter-tab ${activeFilter === f ? "is-active" : ""}`}
                   onClick={() => setActiveFilter(f)}
                 >
-                  {f}
+                  {f === "Full-stack Development"
+                    ? "Full-stack"
+                    : f === "Backend Engineering"
+                    ? "Backend"
+                    : f}
                 </button>
               ))}
             </div>

@@ -1,15 +1,20 @@
 {
-  "short_name": "Raj Portfolio",
-  "name": "Raj — Software Engineer, Microservices & DevOps Portfolio",
+  "short_name": "raj.dev",
+  "name": "raj.dev — Pratush Raj | Software Developer",
   "icons": [
     {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
       "src": "favicon.png",
-      "sizes": "192x192 512x512",
+      "sizes": "192x192",
       "type": "image/png"
     }
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#06040a",
-  "background_color": "#06040a"
+  "theme_color": "#101722",
+  "background_color": "#101722"
 }

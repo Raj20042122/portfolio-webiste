@@ -1,6 +1,6 @@
 import React from "react";
 import Reveal from "../Reveal";
-import { ACHIEVEMENTS, CERTIFICATIONS, PROFILE } from "../../data/portfolioData";
+import { PROFILE } from "../../data/portfolioData";
 
 function AboutSection() {
   return (
@@ -11,18 +11,18 @@ function AboutSection() {
             <div className="sec-header-main">
               <span className="sec-eyebrow">About</span>
               <h2 className="sec-title">
-                Background &amp; <em>recognition</em>
+                Software engineering, APIs &amp; <em>cloud systems</em>
               </h2>
             </div>
           </div>
         </Reveal>
 
-        <div className="about-bento">
+        <div className="about-grid">
           <Reveal delay={40}>
-            <div className="about-card">
+            <div className="about-panel">
               <div>
-                {PROFILE.aboutParagraphs.map((text, i) => (
-                  <p key={i}>{text}</p>
+                {PROFILE.aboutParagraphs.map((paragraph, index) => (
+                  <p key={index}>{paragraph}</p>
                 ))}
               </div>
               <blockquote className="about-quote">&ldquo;{PROFILE.quote}&rdquo;</blockquote>
@@ -30,26 +30,15 @@ function AboutSection() {
           </Reveal>
 
           <Reveal delay={90}>
-            <div className="cred-stack">
-              {CERTIFICATIONS.map((cert) => (
-                <div key={cert.title} className="cred-card">
-                  <div className="cred-top">
-                    <span>{cert.issuer} · Certified</span>
-                    <span className="cred-date">{cert.date}</span>
+            <div className="focus-grid">
+              {PROFILE.focusAreas.map((area) => (
+                <article key={area.index} className="focus-tile">
+                  <span className="focus-idx">{area.index}</span>
+                  <div>
+                    <h3>{area.title}</h3>
+                    <p>{area.description}</p>
                   </div>
-                  <div className="cred-title">{cert.title}</div>
-                  <p className="cred-sub">{cert.badge}</p>
-                </div>
-              ))}
-              {ACHIEVEMENTS.map((item) => (
-                <div key={item.title} className="cred-card">
-                  <div className="cred-top">
-                    <span>Recognition</span>
-                    <span className="cred-date">{item.badge}</span>
-                  </div>
-                  <div className="cred-title">{item.title}</div>
-                  <p className="cred-sub">{item.description}</p>
-                </div>
+                </article>
               ))}
             </div>
           </Reveal>

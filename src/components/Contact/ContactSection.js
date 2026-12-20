@@ -184,8 +184,8 @@ function ContactSection() {
                 )}
 
                 <div>
-                  <button type="submit" className="btn btn-solid">
-                    Send message
+                  <button type="submit" className="btn btn-primary">
+                    Send Message
                   </button>
                 </div>
                 <p className="form-note">

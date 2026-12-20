@@ -17,9 +17,17 @@ function BusBookingMock({ imageAlt }) {
 
       <div className="bus-mock-grid" aria-hidden="true">
         <div className="seat-panel">
-          <div style={{ display: "flex", justifyContent: "space-between", fontFamily: "var(--font-mono)", fontSize: "0.6rem", color: "var(--ink-muted)" }}>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              fontFamily: "var(--font-mono)",
+              fontSize: "0.6rem",
+              color: "var(--ink-muted)",
+            }}
+          >
             <span>SEAT MAP</span>
-            <span style={{ color: "var(--accent)" }}>2 SELECTED</span>
+            <span style={{ color: "var(--cyan)" }}>2 SELECTED</span>
           </div>
           <div className="seat-rows">
             <span className="seat is-booked" />
@@ -35,9 +43,17 @@ function BusBookingMock({ imageAlt }) {
             <span className="seat" />
             <span className="seat" />
           </div>
-          <div style={{ display: "flex", gap: "0.7rem", fontFamily: "var(--font-mono)", fontSize: "0.56rem", color: "var(--ink-muted)" }}>
+          <div
+            style={{
+              display: "flex",
+              gap: "0.7rem",
+              fontFamily: "var(--font-mono)",
+              fontSize: "0.56rem",
+              color: "var(--ink-muted)",
+            }}
+          >
             <span>■ Free</span>
-            <span style={{ color: "var(--accent)" }}>■ Selected</span>
+            <span style={{ color: "var(--cyan)" }}>■ Selected</span>
             <span style={{ opacity: 0.55 }}>■ Booked</span>
           </div>
         </div>
@@ -78,16 +94,16 @@ function JobTrackerMock({ imageAlt }) {
         <div className="k-col">
           <div className="k-col-head">
             <span>Applied</span>
-            <span className="k-dot" style={{ background: "#64748b" }} />
+            <span className="k-dot" style={{ background: "#758398" }} />
           </div>
           <div className="k-card">Frontend Dev</div>
-          <div className="k-card">Resume Score</div>
+          <div className="k-card">Resume Check</div>
         </div>
 
         <div className="k-col">
           <div className="k-col-head">
             <span>Interview</span>
-            <span className="k-dot" style={{ background: "#a78bfa" }} />
+            <span className="k-dot" style={{ background: "#54d6e8" }} />
           </div>
           <div className="k-card accent">SDE Intern</div>
           <div className="k-card">Tech Round</div>
@@ -96,7 +112,7 @@ function JobTrackerMock({ imageAlt }) {
         <div className="k-col">
           <div className="k-col-head">
             <span>Offer</span>
-            <span className="k-dot" style={{ background: "#34d399" }} />
+            <span className="k-dot" style={{ background: "#42d6a4" }} />
           </div>
           <div className="k-card">Synced Live</div>
         </div>
@@ -106,9 +122,8 @@ function JobTrackerMock({ imageAlt }) {
 }
 
 function ProjectCards({ project }) {
-  const maxChips = 5;
-  const shownChips = project.tech.slice(0, maxChips);
-  const extraCount = project.tech.length - maxChips;
+  const shownChips = project.tech.slice(0, 5);
+  const extraCount = project.tech.length - shownChips.length;
 
   return (
     <article className="p-card">
@@ -131,9 +146,13 @@ function ProjectCards({ project }) {
         </div>
 
         <h3 className="p-title">{project.title}</h3>
+        <p className="p-problem">
+          <strong>Problem:</strong>
+          {project.problem}
+        </p>
         <p className="p-desc">{project.description}</p>
 
-        <div className="p-chips" aria-label="Technologies">
+        <div className="p-chips" aria-label="Technologies used">
           {shownChips.map((item) => (
             <span key={item} className="p-chip">
               {item}
@@ -149,9 +168,9 @@ function ProjectCards({ project }) {
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn-solid btn-sm"
+                className="btn btn-primary btn-sm"
               >
-                <span>Live site</span>
+                <span>Live Demo</span>
                 <FiArrowUpRight size={13} />
               </a>
             )}
