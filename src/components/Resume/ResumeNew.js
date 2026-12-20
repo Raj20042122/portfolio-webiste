@@ -33,7 +33,7 @@ function ResumeNew() {
                 {PROFILE.fullName}&apos;s <span className="text-accent">Resume</span>
               </h1>
               <p className="section-subtitle">
-                Updated resume covering software engineering, EventViewz startup experience, cloud certifications, and education.
+                Software engineering, Bus Booking Platform, EventViewz startup experience, Microsoft Azure certifications, and education.
               </p>
             </div>
 

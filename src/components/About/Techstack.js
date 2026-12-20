@@ -2,58 +2,60 @@ import React from "react";
 import {
   FaAws,
   FaCss3Alt,
+  FaDatabase,
   FaDocker,
   FaGitAlt,
-  FaGithub,
   FaHtml5,
-  FaJava,
   FaJsSquare,
   FaLinux,
   FaNodeJs,
   FaPython,
   FaReact,
-  FaShieldAlt,
-  FaDatabase,
   FaServer,
+  FaShieldAlt,
 } from "react-icons/fa";
 import {
-  SiC,
   SiCplusplus,
   SiExpress,
+  SiFastapi,
+  SiGithubactions,
   SiMicrosoftazure,
   SiMongodb,
-  SiReactrouter,
+  SiNginx,
+  SiPostgresql,
+  SiRedux,
   SiTailwindcss,
-  SiVercel,
 } from "react-icons/si";
 import Reveal from "../Reveal";
 import { SKILL_CATEGORIES } from "../../data/portfolioData";
 
 const SKILL_ICON_MAP = {
-  Python: <FaPython />,
-  C: <SiC />,
   "C++": <SiCplusplus />,
-  Java: <FaJava />,
+  Python: <FaPython />,
   JavaScript: <FaJsSquare />,
   SQL: <FaDatabase />,
-  "Node.js": <FaNodeJs />,
-  "Express.js": <SiExpress />,
-  "REST APIs": <FaServer />,
-  MongoDB: <SiMongodb />,
-  "JWT Authentication": <FaShieldAlt />,
-  "Google OAuth": <FaShieldAlt />,
-  Docker: <FaDocker />,
-  AWS: <FaAws />,
-  "Microsoft Azure": <SiMicrosoftazure />,
-  Linux: <FaLinux />,
-  Git: <FaGitAlt />,
-  GitHub: <FaGithub />,
-  Vercel: <SiVercel />,
-  "React.js": <FaReact />,
-  "React Router DOM": <SiReactrouter />,
-  "Tailwind CSS": <SiTailwindcss />,
   HTML5: <FaHtml5 />,
   CSS3: <FaCss3Alt />,
+  "React.js": <FaReact />,
+  "Tailwind CSS": <SiTailwindcss />,
+  "REST APIs": <FaServer />,
+  FastAPI: <SiFastapi />,
+  "Node.js": <FaNodeJs />,
+  "Express.js": <SiExpress />,
+  "Redux & Context API": <SiRedux />,
+  MongoDB: <SiMongodb />,
+  PostgreSQL: <SiPostgresql />,
+  "JWT Authentication": <FaShieldAlt />,
+  AWS: <FaAws />,
+  "AWS EC2": <FaAws />,
+  Azure: <SiMicrosoftazure />,
+  Docker: <FaDocker />,
+  "Docker Compose": <FaDocker />,
+  Nginx: <SiNginx />,
+  Linux: <FaLinux />,
+  Git: <FaGitAlt />,
+  "GitHub Actions": <SiGithubactions />,
+  "CI/CD": <SiGithubactions />,
 };
 
 function Techstack({ showHeader = true }) {
@@ -68,7 +70,7 @@ function Techstack({ showHeader = true }) {
                 Tools &amp; <span className="text-accent">technologies</span> I build with.
               </h2>
               <p className="section-subtitle">
-                Grouped across languages, backend services, cloud infrastructure, frontend engineering, and computer science fundamentals.
+                Grouped across languages, frontend engineering, backend &amp; data, cloud &amp; DevOps automation, and computer science foundations.
               </p>
             </div>
           </Reveal>

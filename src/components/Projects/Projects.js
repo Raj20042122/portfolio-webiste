@@ -3,7 +3,7 @@ import Reveal from "../Reveal";
 import ProjectCards from "./ProjectCards";
 import { PROJECTS } from "../../data/portfolioData";
 
-const FILTERS = ["All", "Featured", "Web Apps", "MERN Stack"];
+const FILTERS = ["All", "Featured", "Full-Stack", "Web Apps"];
 
 function Projects({ standalone = false }) {
   const [activeFilter, setActiveFilter] = useState("All");
@@ -11,13 +11,16 @@ function Projects({ standalone = false }) {
   const filteredProjects = useMemo(() => {
     if (activeFilter === "All") return PROJECTS;
     if (activeFilter === "Featured") return PROJECTS.filter((p) => p.featured);
+    if (activeFilter === "Full-Stack") {
+      return PROJECTS.filter((p) => p.category.includes("Full-Stack"));
+    }
     if (activeFilter === "Web Apps") {
       return PROJECTS.filter(
-        (p) => p.category.includes("Web App") || p.category.includes("Full-Stack") || p.category.includes("Personal")
+        (p) =>
+          p.category.includes("Web App") ||
+          p.category.includes("Personal") ||
+          p.category.includes("AI")
       );
-    }
-    if (activeFilter === "MERN Stack") {
-      return PROJECTS.filter((p) => p.category.includes("MERN"));
     }
     return PROJECTS;
   }, [activeFilter]);
@@ -36,7 +39,7 @@ function Projects({ standalone = false }) {
               Built to <span className="text-accent">solve real problems.</span>
             </h2>
             <p className="section-subtitle">
-              A selection of startup products, full-stack applications, and engineering experiments. Every link points directly to its verified live deployment or repository.
+              Full-stack systems, containerized cloud deployments, startup products, and web apps. Every external link points strictly to a verified repository or deployment.
             </p>
           </div>
         </Reveal>
@@ -67,7 +70,7 @@ function Projects({ standalone = false }) {
           {filteredProjects.map((project, index) => (
             <Reveal
               key={project.id}
-              delay={index * 60}
+              delay={index * 55}
               className={activeFilter === "All" && index === 0 ? "is-wide-wrapper" : ""}
             >
               <ProjectCards

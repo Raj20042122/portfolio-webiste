@@ -9,8 +9,8 @@ const NODES = [
     w: 112,
     h: 54,
     title: "Web Client",
-    sub: "React · Router",
-    detail: "Responsive UI & accessible frontend",
+    sub: "React · Tailwind",
+    detail: "Responsive UI, Redux & Context state",
   },
   {
     id: "gateway",
@@ -20,8 +20,8 @@ const NODES = [
     h: 74,
     hub: true,
     title: "API Gateway",
-    sub: "REST · Node.js",
-    detail: "Routing, validation & service orchestration",
+    sub: "Nginx · REST",
+    detail: "Reverse proxy, routing & validation",
   },
   {
     id: "auth",
@@ -29,9 +29,9 @@ const NODES = [
     y: 22,
     w: 112,
     h: 52,
-    title: "Auth Service",
-    sub: "JWT · OAuth",
-    detail: "Stateless token auth & secure sessions",
+    title: "Core APIs",
+    sub: "FastAPI · Node",
+    detail: "JWT auth, OAuth & concurrency control",
   },
   {
     id: "db",
@@ -40,8 +40,8 @@ const NODES = [
     w: 112,
     h: 52,
     title: "Data Layer",
-    sub: "MongoDB · SQL",
-    detail: "Structured schemas & relational modeling",
+    sub: "Postgres · Mongo",
+    detail: "Transactional locking & schema design",
   },
   {
     id: "docker",
@@ -50,8 +50,8 @@ const NODES = [
     w: 116,
     h: 56,
     title: "Containers",
-    sub: "Docker · Linux",
-    detail: "Reproducible builds & isolated services",
+    sub: "Docker · Compose",
+    detail: "Multi-service builds & Nginx stack",
   },
   {
     id: "cloud",
@@ -59,9 +59,9 @@ const NODES = [
     y: 178,
     w: 116,
     h: 56,
-    title: "Cloud Infra",
-    sub: "AWS · Azure",
-    detail: "Deployment, monitoring & scale readiness",
+    title: "Cloud & CI",
+    sub: "AWS EC2 · GH Act.",
+    detail: "Automated tests, builds & deployment",
   },
 ];
 
@@ -102,7 +102,7 @@ function ArchitectureVisual() {
             viewBox="0 0 484 300"
             className="arch-svg"
             role="img"
-            aria-label="Diagram connecting Web Client, API Gateway, Auth Service, Data Layer, Docker Containers, and Cloud Infrastructure"
+            aria-label="Diagram connecting Web Client, API Gateway, Core APIs, Data Layer, Docker Containers, and AWS EC2 with GitHub Actions CI"
           >
             <defs>
               <pattern id="archDots" width="20" height="20" patternUnits="userSpaceOnUse">

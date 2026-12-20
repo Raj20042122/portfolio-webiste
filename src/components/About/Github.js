@@ -1,8 +1,8 @@
 import React from "react";
 import GitHubCalendar from "react-github-calendar";
-import { FaAward, FaExternalLinkAlt, FaGithub } from "react-icons/fa";
+import { FaAward, FaExternalLinkAlt, FaGithub, FaStar } from "react-icons/fa";
 import Reveal from "../Reveal";
-import { CERTIFICATIONS, PROFILE } from "../../data/portfolioData";
+import { ACHIEVEMENTS, CERTIFICATIONS, PROFILE } from "../../data/portfolioData";
 
 function Github() {
   return (
@@ -10,12 +10,12 @@ function Github() {
       <div className="pf-container">
         <Reveal>
           <div className="section-header">
-            <span className="section-eyebrow">05 / Activity &amp; Credentials</span>
+            <span className="section-eyebrow">05 / Activity, Certifications &amp; Recognition</span>
             <h2 className="section-title">
               Consistent <span className="text-accent">shipping &amp; learning.</span>
             </h2>
             <p className="section-subtitle">
-              Live contribution activity from GitHub alongside verified cloud certifications.
+              Live contribution activity from GitHub alongside Microsoft Azure certifications and campus leadership recognition.
             </p>
           </div>
         </Reveal>
@@ -69,7 +69,24 @@ function Github() {
                     {cert.issuer} · {cert.date}
                   </div>
                 </div>
-                <span className="cert-badge">{cert.code}</span>
+                <span className="cert-badge">{cert.badge}</span>
+              </article>
+            ))}
+          </div>
+        </Reveal>
+
+        <Reveal delay={180}>
+          <div style={{ marginTop: "1.25rem" }} aria-label="Achievements">
+            {ACHIEVEMENTS.map((item) => (
+              <article key={item.title} className="cert-row">
+                <div className="cert-icon" aria-hidden="true">
+                  <FaStar />
+                </div>
+                <div className="cert-body">
+                  <h3 className="cert-title">{item.title}</h3>
+                  <div className="cert-meta">{item.description}</div>
+                </div>
+                <span className="cert-badge">{item.badge}</span>
               </article>
             ))}
           </div>
