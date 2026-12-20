@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { FiArrowUpRight, FiMenu, FiX } from "react-icons/fi";
-import logo from "../Assets/logo.png";
+import BrandLogo from "./BrandLogo";
 import { PROFILE } from "../data/portfolioData";
 
 function NavBar() {
@@ -52,6 +52,7 @@ function NavBar() {
         <Link
           to="/"
           className="brand"
+          aria-label="Raj home"
           onClick={(e) => {
             if (location.pathname === "/") {
               e.preventDefault();
@@ -59,8 +60,10 @@ function NavBar() {
             }
           }}
         >
-          <img src={logo} alt="RJ logo" />
-          <span>Raj</span>
+          <BrandLogo size={30} />
+          <span className="brand-wordmark">
+            raj<span className="brand-ext-dim">.dev</span>
+          </span>
         </Link>
 
         <button
