@@ -29,7 +29,7 @@ import {
 import Reveal from "../Reveal";
 import { SKILL_CATEGORIES } from "../../data/portfolioData";
 
-const SKILL_ICON_MAP = {
+const ICONS = {
   "C++": <SiCplusplus />,
   Python: <FaPython />,
   JavaScript: <FaJsSquare />,
@@ -58,49 +58,41 @@ const SKILL_ICON_MAP = {
   "CI/CD": <SiGithubactions />,
 };
 
-function Techstack({ showHeader = true }) {
+function Techstack() {
   return (
-    <section id="skills" className="pf-section pf-section-alt">
-      <div className="pf-container">
-        {showHeader && (
-          <Reveal>
-            <div className="section-header">
-              <span className="section-eyebrow">02 / Technical Skills</span>
-              <h2 className="section-title">
-                Tools &amp; <span className="text-accent">technologies</span> I build with.
+    <section id="skills" className="band">
+      <div className="wrap">
+        <Reveal>
+          <div className="band-head">
+            <span className="band-label">Stack</span>
+            <div>
+              <h2 className="band-title">
+                Technical <em>skills</em>
               </h2>
-              <p className="section-subtitle">
-                Grouped across languages, frontend engineering, backend &amp; data, cloud &amp; DevOps automation, and computer science foundations.
+              <p className="band-desc">
+                Languages, frameworks, cloud infrastructure, and CS fundamentals I work with day to day.
               </p>
             </div>
-          </Reveal>
-        )}
+          </div>
+        </Reveal>
 
-        <div className="skills-list">
-          {SKILL_CATEGORIES.map((category, idx) => (
-            <Reveal key={category.id} delay={idx * 55}>
-              <div className="skill-row">
-                <span className="skill-index">{category.index}</span>
-                <div className="skill-heading">
-                  <h3>{category.title}</h3>
-                  <p>{category.description}</p>
-                </div>
-                <div className="skill-tags" role="list" aria-label={category.title}>
-                  {category.skills.map((skill) => (
-                    <span key={skill} className="skill-tag" role="listitem">
-                      {SKILL_ICON_MAP[skill] && (
-                        <span className="skill-tag-icon" aria-hidden="true">
-                          {SKILL_ICON_MAP[skill]}
-                        </span>
-                      )}
+        <Reveal delay={40}>
+          <div className="spec-table">
+            {SKILL_CATEGORIES.map((cat) => (
+              <div key={cat.id} className="spec-row">
+                <span className="spec-row-key">{cat.title}</span>
+                <div className="spec-row-vals">
+                  {cat.skills.map((skill) => (
+                    <span key={skill} className="spec-val">
+                      {ICONS[skill]}
                       <span>{skill}</span>
                     </span>
                   ))}
                 </div>
               </div>
-            </Reveal>
-          ))}
-        </div>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   );

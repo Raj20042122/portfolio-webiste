@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { FaDownload, FaExternalLinkAlt } from "react-icons/fa";
+import { FiArrowUpRight, FiDownload } from "react-icons/fi";
 import { Document, Page, pdfjs } from "react-pdf";
 import "react-pdf/dist/esm/Page/AnnotationLayer.css";
 import resumePdf from "../../Assets/Resume_raj.pdf";
@@ -9,13 +9,12 @@ import { PROFILE } from "../../data/portfolioData";
 pdfjs.GlobalWorkerOptions.workerSrc = `${process.env.PUBLIC_URL || ""}/pdf.worker.min.js`;
 
 function ResumeNew() {
-  const [pageWidth, setPageWidth] = useState(860);
+  const [pageWidth, setPageWidth] = useState(840);
   const [pdfError, setPdfError] = useState(false);
 
   useEffect(() => {
     const updateWidth = () => {
-      const available = window.innerWidth - 72;
-      setPageWidth(Math.max(280, Math.min(880, available)));
+      setPageWidth(Math.max(280, Math.min(860, window.innerWidth - 72)));
     };
     updateWidth();
     window.addEventListener("resize", updateWidth, { passive: true });
@@ -24,64 +23,51 @@ function ResumeNew() {
 
   return (
     <section className="resume-page">
-      <div className="pf-container">
+      <div className="wrap">
         <Reveal>
-          <div className="resume-toolbar">
+          <div className="resume-top">
             <div>
-              <span className="section-eyebrow">Curriculum Vitae</span>
-              <h1 className="section-title" style={{ marginBottom: "0.35rem" }}>
-                {PROFILE.fullName}&apos;s <span className="text-accent">Resume</span>
+              <span className="band-label" style={{ display: "block", marginBottom: "0.65rem" }}>
+                Curriculum Vitae
+              </span>
+              <h1 className="band-title" style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}>
+                {PROFILE.fullName}&apos;s <em>resume</em>
               </h1>
-              <p className="section-subtitle">
-                Software engineering, Bus Booking Platform, EventViewz startup experience, Microsoft Azure certifications, and education.
-              </p>
             </div>
 
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem" }}>
-              <a
-                href={resumePdf}
-                download="Resume_raj.pdf"
-                className="pf-btn pf-btn-primary"
-              >
-                <FaDownload size={13} />
+            <div className="btn-row">
+              <a href={resumePdf} download="Resume_raj.pdf" className="btn btn-solid">
+                <FiDownload size={14} />
                 <span>Download PDF</span>
               </a>
               <a
                 href={resumePdf}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="pf-btn pf-btn-secondary"
+                className="btn btn-outline"
               >
-                <span>Open in New Tab</span>
-                <FaExternalLinkAlt size={11} />
+                <span>Open tab</span>
+                <FiArrowUpRight size={14} />
               </a>
             </div>
           </div>
         </Reveal>
 
-        <Reveal delay={80}>
-          <div className="resume-viewer-shell">
+        <Reveal delay={50}>
+          <div className="resume-shell">
             {pdfError ? (
-              <div className="resume-fallback">
-                <p>Unable to render the inline PDF preview in this browser.</p>
-                <a
-                  href={resumePdf}
-                  download="Resume_raj.pdf"
-                  className="pf-btn pf-btn-primary"
-                  style={{ marginTop: "0.75rem" }}
-                >
-                  <FaDownload size={13} />
+              <div className="resume-msg">
+                <p>Inline preview isn&apos;t available in this browser.</p>
+                <a href={resumePdf} download="Resume_raj.pdf" className="btn btn-solid">
+                  <FiDownload size={14} />
                   <span>Download Resume_raj.pdf</span>
                 </a>
               </div>
             ) : (
               <Document
                 file={resumePdf}
-                loading={
-                  <div className="resume-fallback">Loading resume preview…</div>
-                }
+                loading={<div className="resume-msg">Loading preview…</div>}
                 onLoadError={() => setPdfError(true)}
-                className="d-flex justify-content-center"
               >
                 <Page
                   pageNumber={1}

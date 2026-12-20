@@ -13,18 +13,18 @@ export const PROFILE = {
   githubUsername: "Raj20042122",
   githubUrl: "https://github.com/Raj20042122",
   linkedinUrl: "https://www.linkedin.com/in/pratush-raj/",
-  status: "Open to Software Engineering & DevOps Roles",
+  status: "Available for Software Engineering & DevOps roles",
   roles: [
     "Software Developer",
-    "React.js & Full-Stack Builder",
-    "Microservices & API Engineer",
-    "Cloud & DevOps Enthusiast",
+    "React.js & Full-Stack",
+    "APIs & Microservices",
+    "Cloud & DevOps",
   ],
   heroSummary:
-    "Final-year Computer Science student building responsive React.js applications, resilient REST APIs (FastAPI, Node.js), and containerized deployments with Docker, Nginx, AWS EC2, and GitHub Actions. Microsoft-certified in Azure administration and cloud security.",
+    "Final-year Computer Science student building responsive React.js apps, REST APIs with FastAPI and Node.js, and containerized deployments on AWS EC2 with Docker, Nginx, and GitHub Actions. Microsoft-certified in Azure administration and cloud security.",
   aboutParagraphs: [
-    "I'm Raj (Pratush Raj), a final-year B.Tech Computer Science and Engineering student at Lovely Professional University (2023–2027) and a front-end focused Software Developer who builds responsive React.js applications integrated with scalable REST APIs.",
-    "Across full-stack projects using React, Node.js, FastAPI, MongoDB, and PostgreSQL, I've solved 150+ DSA problems in C++, co-founded EventViewz (serving 5,000+ users), and earned Microsoft certifications in Azure administration and cloud & AI security. I also serve as a Google Student Ambassador (GSA) for Google Gemini on campus.",
+    "I'm Raj (Pratush Raj), a final-year B.Tech Computer Science student at Lovely Professional University (2023–2027). I focus on front-end engineering with React.js alongside the backend APIs and deployment pipelines that keep products running.",
+    "Over the past couple of years I've shipped full-stack apps with FastAPI, Node.js, PostgreSQL, and MongoDB, solved 150+ DSA problems in C++, co-founded EventViewz (reaching 5,000+ users), and earned two Microsoft certifications in Azure administration and cloud security. On campus, I'm also a Google Student Ambassador for Google Gemini.",
   ],
   interests: ["Cloud Architecture", "AI Advocacy (GSA)", "Writing", "Travelling", "Gaming"],
   highlights: [
@@ -126,7 +126,7 @@ export const PROJECTS = [
     imageAlt: "Bus Booking Platform architecture schematic showing React, Nginx, FastAPI, PostgreSQL, Docker, AWS EC2, and GitHub Actions CI",
     githubUrl: null,
     liveUrl: null,
-    note: "Add GitHub URL in src/data/portfolioData.js",
+    note: "Source repository link available on request",
   },
   {
     id: "eventviewz",
@@ -159,7 +159,7 @@ export const PROJECTS = [
     imageAlt: "Job Application Tracker Kanban pipeline schematic preview",
     githubUrl: null,
     liveUrl: null,
-    note: "Add GitHub URL in src/data/portfolioData.js",
+    note: "Source repository link available on request",
   },
   {
     id: "ums",

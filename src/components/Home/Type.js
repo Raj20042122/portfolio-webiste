@@ -5,21 +5,20 @@ function Type() {
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
-    const interval = setInterval(() => {
+    const id = setInterval(() => {
       setIndex((prev) => (prev + 1) % PROFILE.roles.length);
     }, 2800);
-    return () => clearInterval(interval);
+    return () => clearInterval(id);
   }, []);
 
   return (
-    <div className="hero-role-row" aria-live="polite">
-      <span className="hero-role-prompt" aria-hidden="true">
-        &gt;
+    <div className="hero-role" aria-live="polite">
+      <span className="hero-role-prefix" aria-hidden="true">
+        /
       </span>
-      <span key={PROFILE.roles[index]} className="hero-role-text">
+      <span key={PROFILE.roles[index]} className="hero-role-word">
         {PROFILE.roles[index]}
       </span>
-      <span className="hero-role-caret" aria-hidden="true" />
     </div>
   );
 }

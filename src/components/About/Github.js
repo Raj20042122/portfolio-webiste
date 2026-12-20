@@ -1,94 +1,55 @@
 import React from "react";
 import GitHubCalendar from "react-github-calendar";
-import { FaAward, FaExternalLinkAlt, FaGithub, FaStar } from "react-icons/fa";
+import { FiArrowUpRight } from "react-icons/fi";
+import { FaGithub } from "react-icons/fa";
 import Reveal from "../Reveal";
-import { ACHIEVEMENTS, CERTIFICATIONS, PROFILE } from "../../data/portfolioData";
+import { PROFILE } from "../../data/portfolioData";
 
 function Github() {
   return (
-    <section id="github" className="pf-section">
-      <div className="pf-container">
+    <section id="github" className="band">
+      <div className="wrap">
         <Reveal>
-          <div className="section-header">
-            <span className="section-eyebrow">05 / Activity, Certifications &amp; Recognition</span>
-            <h2 className="section-title">
-              Consistent <span className="text-accent">shipping &amp; learning.</span>
+          <div className="band-head">
+            <span className="band-label">Activity</span>
+            <h2 className="band-title">
+              GitHub <em>contributions</em>
             </h2>
-            <p className="section-subtitle">
-              Live contribution activity from GitHub alongside Microsoft Azure certifications and campus leadership recognition.
-            </p>
           </div>
         </Reveal>
 
-        <Reveal delay={80}>
-          <div className="github-panel">
-            <div className="github-panel-header">
-              <span className="github-handle">
-                <FaGithub size={19} style={{ color: "var(--accent-lavender)" }} />
+        <Reveal delay={50}>
+          <div className="gh-box">
+            <div className="gh-head">
+              <span className="gh-handle">
+                <FaGithub size={16} />
                 <span>@{PROFILE.githubUsername}</span>
               </span>
               <a
                 href={PROFILE.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="pf-btn pf-btn-secondary pf-btn-sm"
+                className="text-link"
               >
-                <span>View GitHub Profile</span>
-                <FaExternalLinkAlt size={11} />
+                <span>View profile</span>
+                <FiArrowUpRight size={13} />
               </a>
             </div>
-
-            <div className="github-calendar-wrap">
+            <div className="gh-cal">
               <GitHubCalendar
                 username={PROFILE.githubUsername}
                 blockSize={13}
                 blockMargin={4}
-                fontSize={13}
+                fontSize={12}
                 theme={{
-                  level0: "#171124",
-                  level1: "#3b1d6a",
-                  level2: "#5b21b6",
-                  level3: "#8b5cf6",
-                  level4: "#c4b5fd",
+                  level0: "#171420",
+                  level1: "#2e2152",
+                  level2: "#4c3585",
+                  level3: "#7c5cc4",
+                  level4: "#a78bfa",
                 }}
               />
             </div>
-          </div>
-        </Reveal>
-
-        <Reveal delay={140}>
-          <div className="certs-grid" aria-label="Certifications">
-            {CERTIFICATIONS.map((cert) => (
-              <article key={cert.title} className="cert-row">
-                <div className="cert-icon" aria-hidden="true">
-                  <FaAward />
-                </div>
-                <div className="cert-body">
-                  <h3 className="cert-title">{cert.title}</h3>
-                  <div className="cert-meta">
-                    {cert.issuer} · {cert.date}
-                  </div>
-                </div>
-                <span className="cert-badge">{cert.badge}</span>
-              </article>
-            ))}
-          </div>
-        </Reveal>
-
-        <Reveal delay={180}>
-          <div style={{ marginTop: "1.25rem" }} aria-label="Achievements">
-            {ACHIEVEMENTS.map((item) => (
-              <article key={item.title} className="cert-row">
-                <div className="cert-icon" aria-hidden="true">
-                  <FaStar />
-                </div>
-                <div className="cert-body">
-                  <h3 className="cert-title">{item.title}</h3>
-                  <div className="cert-meta">{item.description}</div>
-                </div>
-                <span className="cert-badge">{item.badge}</span>
-              </article>
-            ))}
           </div>
         </Reveal>
       </div>

@@ -1,237 +1,200 @@
 import React, { useState } from "react";
-import { FaCheck, FaCopy, FaGithub, FaLinkedinIn, FaPaperPlane, FaPhoneAlt } from "react-icons/fa";
-import { HiOutlineMail } from "react-icons/hi";
+import { FiArrowUpRight, FiCheck, FiCopy } from "react-icons/fi";
 import Reveal from "../Reveal";
 import { PROFILE } from "../../data/portfolioData";
 
 function ContactSection() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-  });
-  const [status, setStatus] = useState({ type: "", text: "" });
+  const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
+  const [msg, setMsg] = useState({ type: "", text: "" });
   const [copied, setCopied] = useState(false);
 
-  const handleChange = (event) => {
-    const { name, value } = event.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-    if (status.text) setStatus({ type: "", text: "" });
+  const onChange = (e) => {
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+    if (msg.text) setMsg({ type: "", text: "" });
   };
 
-  const handleCopyEmail = async () => {
+  const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(PROFILE.email);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2200);
+      setTimeout(() => setCopied(false), 2000);
     } catch {
-      setStatus({
-        type: "error",
-        text: `Copy failed — you can email me directly at ${PROFILE.email}.`,
-      });
+      setMsg({ type: "err", text: `Copy unavailable — reach me at ${PROFILE.email}.` });
     }
   };
 
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    const trimmedName = formData.name.trim();
-    const trimmedEmail = formData.email.trim();
-    const trimmedMessage = formData.message.trim();
+  const onSubmit = (e) => {
+    e.preventDefault();
+    const name = form.name.trim();
+    const email = form.email.trim();
+    const body = form.message.trim();
 
-    if (!trimmedName || !trimmedEmail || !trimmedMessage) {
-      setStatus({
-        type: "error",
-        text: "Please fill in your name, email address, and message before sending.",
-      });
+    if (!name || !email || !body) {
+      setMsg({ type: "err", text: "Please fill in your name, email, and message." });
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setMsg({ type: "err", text: "Please enter a valid email address." });
       return;
     }
 
-    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail);
-    if (!emailValid) {
-      setStatus({
-        type: "error",
-        text: "Please enter a valid email address.",
-      });
-      return;
-    }
-
-    const subjectText = formData.subject.trim() || `Portfolio inquiry from ${trimmedName}`;
-    const bodyText = `Hi Raj,\n\n${trimmedMessage}\n\n— ${trimmedName}\nReply to: ${trimmedEmail}`;
-    const mailtoUrl = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
-      subjectText
-    )}&body=${encodeURIComponent(bodyText)}`;
-
-    window.location.href = mailtoUrl;
-    setStatus({
-      type: "success",
-      text: "Your email client should open with your message ready to send. Prefer copying? Use the direct email link on the left.",
+    const subject = form.subject.trim() || `Message from ${name}`;
+    const mailBody = `Hi Raj,\n\n${body}\n\n— ${name}\nReply to: ${email}`;
+    window.location.href = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(mailBody)}`;
+    setMsg({
+      type: "ok",
+      text: "Opening your email client with the message pre-filled.",
     });
-    setFormData({ name: "", email: "", subject: "", message: "" });
+    setForm({ name: "", email: "", subject: "", message: "" });
   };
 
   return (
-    <section id="contact" className="pf-section pf-section-alt">
-      <div className="pf-container">
-        <div className="contact-grid">
-          <Reveal>
-            <div className="section-header" style={{ marginBottom: "1.5rem" }}>
-              <span className="section-eyebrow">06 / Contact</span>
-              <h2 className="section-title">
-                Let&apos;s build something <span className="text-accent">meaningful.</span>
+    <section id="contact" className="band">
+      <div className="wrap">
+        <Reveal>
+          <div className="band-head">
+            <span className="band-label">Contact</span>
+            <div>
+              <h2 className="band-title">
+                Get in <em>touch</em>
               </h2>
-              <p className="section-subtitle">
-                Open to software engineering, backend, and DevOps internships, collaborations, and interesting technical conversations.
+              <p className="band-desc">
+                Available for software engineering, frontend, and DevOps roles or project collaborations.
               </p>
             </div>
+          </div>
+        </Reveal>
 
-            <div className="contact-info-list">
-              <div className="contact-info-item" style={{ justifyContent: "space-between" }}>
-                <a
-                  href={`mailto:${PROFILE.email}`}
-                  style={{ display: "flex", alignItems: "center", gap: "0.95rem", textDecoration: "none", color: "inherit", minWidth: 0 }}
-                >
-                  <span className="contact-info-icon" aria-hidden="true">
-                    <HiOutlineMail />
-                  </span>
-                  <span style={{ minWidth: 0 }}>
-                    <span className="contact-info-label">Email</span>
-                    <span className="contact-info-value">{PROFILE.email}</span>
-                  </span>
-                </a>
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className="pf-social-btn"
-                  aria-label="Copy email address"
-                  title="Copy email address"
-                  style={{ flexShrink: 0, cursor: "pointer" }}
-                >
-                  {copied ? <FaCheck size={13} color="#34d399" /> : <FaCopy size={13} />}
+        <Reveal delay={50}>
+          <div className="contact-layout">
+            <div className="contact-rows">
+              <div className="contact-row">
+                <div>
+                  <span className="contact-row-key">Email</span>
+                  <a href={`mailto:${PROFILE.email}`} className="contact-row-val">
+                    {PROFILE.email}
+                  </a>
+                </div>
+                <button type="button" onClick={copyEmail} className="copy-btn">
+                  {copied ? <FiCheck size={12} /> : <FiCopy size={12} />}
+                  <span>{copied ? "Copied" : "Copy"}</span>
                 </button>
               </div>
 
-              <a href={`tel:${PROFILE.phone.replace(/\s+/g, "")}`} className="contact-info-item">
-                <span className="contact-info-icon" aria-hidden="true">
-                  <FaPhoneAlt />
-                </span>
-                <span>
-                  <span className="contact-info-label">Phone</span>
-                  <span className="contact-info-value">{PROFILE.phone}</span>
-                </span>
-              </a>
+              <div className="contact-row">
+                <div>
+                  <span className="contact-row-key">Phone</span>
+                  <a href={`tel:${PROFILE.phone.replace(/\s+/g, "")}`} className="contact-row-val">
+                    {PROFILE.phone}
+                  </a>
+                </div>
+              </div>
 
-              <a
-                href={PROFILE.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="contact-info-item"
-              >
-                <span className="contact-info-icon" aria-hidden="true">
-                  <FaLinkedinIn />
-                </span>
-                <span>
-                  <span className="contact-info-label">LinkedIn</span>
-                  <span className="contact-info-value">linkedin.com/in/pratush-raj</span>
-                </span>
-              </a>
+              <div className="contact-row">
+                <div>
+                  <span className="contact-row-key">LinkedIn</span>
+                  <a
+                    href={PROFILE.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="contact-row-val"
+                  >
+                    linkedin.com/in/pratush-raj
+                  </a>
+                </div>
+                <FiArrowUpRight size={15} style={{ color: "var(--ink-muted)" }} />
+              </div>
 
-              <a
-                href={PROFILE.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="contact-info-item"
-              >
-                <span className="contact-info-icon" aria-hidden="true">
-                  <FaGithub />
-                </span>
-                <span>
-                  <span className="contact-info-label">GitHub</span>
-                  <span className="contact-info-value">github.com/{PROFILE.githubUsername}</span>
-                </span>
-              </a>
+              <div className="contact-row">
+                <div>
+                  <span className="contact-row-key">GitHub</span>
+                  <a
+                    href={PROFILE.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="contact-row-val"
+                  >
+                    github.com/{PROFILE.githubUsername}
+                  </a>
+                </div>
+                <FiArrowUpRight size={15} style={{ color: "var(--ink-muted)" }} />
+              </div>
             </div>
-          </Reveal>
 
-          <Reveal delay={100}>
-            <div className="contact-form-panel">
-              <form className="contact-form" onSubmit={handleSubmit} noValidate>
-                <div className="form-row-2">
-                  <div className="pf-field">
-                    <label htmlFor="contact-name">Your Name</label>
-                    <input
-                      id="contact-name"
-                      type="text"
-                      name="name"
-                      placeholder="Alex Sharma"
-                      value={formData.name}
-                      onChange={handleChange}
-                      autoComplete="name"
-                      required
-                    />
-                  </div>
-                  <div className="pf-field">
-                    <label htmlFor="contact-email">Your Email</label>
-                    <input
-                      id="contact-email"
-                      type="email"
-                      name="email"
-                      placeholder="alex@example.com"
-                      value={formData.email}
-                      onChange={handleChange}
-                      autoComplete="email"
-                      required
-                    />
-                  </div>
-                </div>
-
-                <div className="pf-field">
-                  <label htmlFor="contact-subject">Subject (Optional)</label>
+            <form className="flat-form" onSubmit={onSubmit} noValidate>
+              <div className="flat-row-2">
+                <div className="field">
+                  <label htmlFor="c-name">Name</label>
                   <input
-                    id="contact-subject"
+                    id="c-name"
+                    name="name"
                     type="text"
-                    name="subject"
-                    placeholder="Internship opportunity / Project collaboration"
-                    value={formData.subject}
-                    onChange={handleChange}
-                  />
-                </div>
-
-                <div className="pf-field">
-                  <label htmlFor="contact-message">Message</label>
-                  <textarea
-                    id="contact-message"
-                    name="message"
-                    placeholder="Tell me a little about what you're building or the role you have in mind..."
-                    value={formData.message}
-                    onChange={handleChange}
+                    placeholder="Your name"
+                    value={form.name}
+                    onChange={onChange}
+                    autoComplete="name"
                     required
                   />
                 </div>
+                <div className="field">
+                  <label htmlFor="c-email">Email</label>
+                  <input
+                    id="c-email"
+                    name="email"
+                    type="email"
+                    placeholder="you@example.com"
+                    value={form.email}
+                    onChange={onChange}
+                    autoComplete="email"
+                    required
+                  />
+                </div>
+              </div>
 
-                {status.text && (
-                  <div
-                    role="status"
-                    className={`form-feedback ${
-                      status.type === "success" ? "is-success" : "is-error"
-                    }`}
-                  >
-                    {status.text}
-                  </div>
-                )}
+              <div className="field">
+                <label htmlFor="c-subject">Subject</label>
+                <input
+                  id="c-subject"
+                  name="subject"
+                  type="text"
+                  placeholder="Optional"
+                  value={form.subject}
+                  onChange={onChange}
+                />
+              </div>
 
-                <button type="submit" className="pf-btn pf-btn-primary">
-                  <span>Send Message</span>
-                  <FaPaperPlane size={13} />
+              <div className="field">
+                <label htmlFor="c-message">Message</label>
+                <textarea
+                  id="c-message"
+                  name="message"
+                  placeholder="Write a short note..."
+                  value={form.message}
+                  onChange={onChange}
+                  required
+                />
+              </div>
+
+              {msg.text && (
+                <div role="status" className={`form-msg ${msg.type}`}>
+                  {msg.text}
+                </div>
+              )}
+
+              <div>
+                <button type="submit" className="btn btn-solid">
+                  Send message
                 </button>
-
-                <p className="form-helper">
-                  No third-party trackers — submitting launches your email app pre-filled to {PROFILE.email}.
-                </p>
-              </form>
-            </div>
-          </Reveal>
-        </div>
+              </div>
+              <p className="form-note">
+                Submitting opens your default mail app addressed to {PROFILE.email}.
+              </p>
+            </form>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

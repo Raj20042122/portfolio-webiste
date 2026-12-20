@@ -1,8 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { BrowserRouter as Router, Navigate, Route, Routes } from "react-router-dom";
-import Preloader from "./components/Pre";
 import Navbar from "./components/Navbar";
-import Particle from "./components/Particle";
 import ScrollToTop from "./components/ScrollToTop";
 import Home from "./components/Home/Home";
 import AboutSection from "./components/About/AboutSection";
@@ -20,41 +18,23 @@ function LandingPage() {
   return (
     <>
       <Home />
-      <div className="pf-divider" aria-hidden="true" />
-      <AboutSection />
-      <div className="pf-divider" aria-hidden="true" />
-      <Techstack />
-      <div className="pf-divider" aria-hidden="true" />
       <Projects />
-      <div className="pf-divider" aria-hidden="true" />
+      <Techstack />
+      <AboutSection />
       <Timeline />
-      <div className="pf-divider" aria-hidden="true" />
       <Github />
-      <div className="pf-divider" aria-hidden="true" />
       <ContactSection />
     </>
   );
 }
 
 function App() {
-  const [load, updateLoad] = useState(true);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      updateLoad(false);
-    }, 350);
-
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
     <Router>
       <a href="#main-content" className="skip-link">
         Skip to content
       </a>
-      <Preloader load={load} />
-      <div className="App" id={load ? "no-scroll" : "scroll"}>
-        <Particle />
+      <div className="App">
         <Navbar />
         <ScrollToTop />
         <main id="main-content" className="app-main">

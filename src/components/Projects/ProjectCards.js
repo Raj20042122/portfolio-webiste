@@ -1,182 +1,118 @@
 import React from "react";
-import { FaExternalLinkAlt, FaGithub } from "react-icons/fa";
+import { FiArrowUpRight } from "react-icons/fi";
+import { FaGithub } from "react-icons/fa";
 
-function BusBookingPreview({ imageAlt }) {
+function BusBookingDiagram({ imageAlt }) {
   return (
-    <div className="project-media-placeholder" aria-label={imageAlt}>
-      <div>
-        <span className="pf-chip">FastAPI · PostgreSQL · Docker · AWS EC2</span>
-        <h4
-          style={{
-            marginTop: "1rem",
-            marginBottom: "0.35rem",
-            fontSize: "1.22rem",
-            color: "var(--text-primary)",
-          }}
-        >
-          Seat Locking, PNR Generation &amp; CI/CD Pipeline
-        </h4>
-        <p
-          style={{
-            margin: 0,
-            fontSize: "0.78rem",
-            color: "var(--text-muted)",
-            fontFamily: "var(--font-mono)",
-          }}
-        >
-          Architecture schematic · Add screenshot anytime
-        </p>
+    <div className="diagram-shot" aria-label={imageAlt}>
+      <div className="diagram-top">
+        <span>bus-booking / architecture</span>
+        <span>AWS EC2</span>
       </div>
-
-      <div className="placeholder-kanban" aria-hidden="true">
-        <div className="placeholder-col">
-          <div className="placeholder-col-title">Client</div>
-          <div className="placeholder-bar" style={{ display: "grid", placeItems: "center", fontSize: "0.62rem", fontFamily: "var(--font-mono)", color: "var(--text-primary)" }}>
-            React.js
-          </div>
-          <div className="placeholder-bar short" style={{ display: "grid", placeItems: "center", fontSize: "0.58rem", fontFamily: "var(--font-mono)", color: "var(--text-secondary)" }}>
-            Seat Map
-          </div>
+      <div className="diagram-flow" aria-hidden="true">
+        <div className="diagram-col">
+          <div className="diagram-col-head">Frontend</div>
+          <div className="diagram-chip">React.js</div>
+          <div className="diagram-chip">Seat selection</div>
         </div>
-        <div className="placeholder-col">
-          <div className="placeholder-col-title">Service</div>
-          <div className="placeholder-bar" style={{ display: "grid", placeItems: "center", fontSize: "0.62rem", fontFamily: "var(--font-mono)", color: "var(--text-primary)" }}>
-            Nginx → FastAPI
-          </div>
-          <div className="placeholder-bar" style={{ display: "grid", placeItems: "center", fontSize: "0.58rem", fontFamily: "var(--font-mono)", color: "var(--accent-lavender)" }}>
-            PostgreSQL Lock
-          </div>
+        <div className="diagram-col">
+          <div className="diagram-col-head">API &amp; DB</div>
+          <div className="diagram-chip">Nginx → FastAPI</div>
+          <div className="diagram-chip">PostgreSQL locks</div>
         </div>
-        <div className="placeholder-col">
-          <div className="placeholder-col-title">Deploy</div>
-          <div className="placeholder-bar" style={{ display: "grid", placeItems: "center", fontSize: "0.62rem", fontFamily: "var(--font-mono)", color: "var(--text-primary)" }}>
-            Docker EC2
-          </div>
-          <div className="placeholder-bar short" style={{ display: "grid", placeItems: "center", fontSize: "0.58rem", fontFamily: "var(--font-mono)", color: "var(--text-secondary)" }}>
-            GH Actions
-          </div>
+        <div className="diagram-col">
+          <div className="diagram-col-head">CI / CD</div>
+          <div className="diagram-chip">Docker Compose</div>
+          <div className="diagram-chip">GitHub Actions</div>
         </div>
+      </div>
+      <div className="diagram-foot">
+        PNR generation · duplicate-booking prevention · automated checks
       </div>
     </div>
   );
 }
 
-function JobTrackerPreview({ imageAlt }) {
+function JobTrackerDiagram({ imageAlt }) {
   return (
-    <div className="project-media-placeholder" aria-label={imageAlt}>
-      <div>
-        <span className="pf-chip">MERN · JWT · OAuth</span>
-        <h4
-          style={{
-            marginTop: "1rem",
-            marginBottom: "0.35rem",
-            fontSize: "1.2rem",
-            color: "var(--text-primary)",
-          }}
-        >
-          Kanban Pipeline &amp; Resume Analyzer
-        </h4>
-        <p
-          style={{
-            margin: 0,
-            fontSize: "0.78rem",
-            color: "var(--text-muted)",
-            fontFamily: "var(--font-mono)",
-          }}
-        >
-          Preview schematic · Replace with screenshot anytime
-        </p>
+    <div className="diagram-shot" aria-label={imageAlt}>
+      <div className="diagram-top">
+        <span>job-tracker / pipeline</span>
+        <span>MERN</span>
       </div>
-      <div className="placeholder-kanban" aria-hidden="true">
-        <div className="placeholder-col">
-          <div className="placeholder-col-title">Applied</div>
-          <div className="placeholder-bar" />
-          <div className="placeholder-bar short" />
+      <div className="diagram-flow" aria-hidden="true">
+        <div className="diagram-col">
+          <div className="diagram-col-head">Applied</div>
+          <div className="diagram-chip">Frontend Eng.</div>
+          <div className="diagram-chip">Resume check</div>
         </div>
-        <div className="placeholder-col">
-          <div className="placeholder-col-title">Interview</div>
-          <div className="placeholder-bar" />
-          <div className="placeholder-bar" />
+        <div className="diagram-col">
+          <div className="diagram-col-head">Interview</div>
+          <div className="diagram-chip">JWT + OAuth</div>
+          <div className="diagram-chip">Drag &amp; drop</div>
         </div>
-        <div className="placeholder-col">
-          <div className="placeholder-col-title">Offer</div>
-          <div className="placeholder-bar short" />
+        <div className="diagram-col">
+          <div className="diagram-col-head">Offer</div>
+          <div className="diagram-chip">Real-time sync</div>
+          <div className="diagram-chip">MongoDB store</div>
         </div>
+      </div>
+      <div className="diagram-foot">
+        REST APIs · search &amp; filtering · protected user routes
       </div>
     </div>
   );
 }
 
-function ProjectCards({ project, isWide = false }) {
-  const handleMouseMove = (event) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    const x = event.clientX - rect.left;
-    const y = event.clientY - rect.top;
-    event.currentTarget.style.setProperty("--mouse-x", `${x}px`);
-    event.currentTarget.style.setProperty("--mouse-y", `${y}px`);
-  };
-
+function ProjectCards({ project }) {
   return (
-    <article
-      className={`project-card ${isWide ? "is-wide" : ""}`}
-      onMouseMove={handleMouseMove}
-    >
-      <div className="project-media">
+    <article className="project-entry">
+      <div className="project-shot">
         {project.image ? (
-          <img
-            src={project.image}
-            alt={project.imageAlt}
-            loading="lazy"
-          />
+          <img src={project.image} alt={project.imageAlt} loading="lazy" />
         ) : project.previewType === "bus-booking" ? (
-          <BusBookingPreview imageAlt={project.imageAlt} />
+          <BusBookingDiagram imageAlt={project.imageAlt} />
         ) : (
-          <JobTrackerPreview imageAlt={project.imageAlt} />
+          <JobTrackerDiagram imageAlt={project.imageAlt} />
         )}
       </div>
 
-      <div className="project-body">
-        <div className="project-meta">
-          <span>
-            {project.index} · {project.category}
-          </span>
+      <div>
+        <div className="project-info-meta">
+          <span className="p-idx">{project.index}</span>
+          <span>{project.category}</span>
           <span>{project.period}</span>
         </div>
 
-        <h3 className="project-title">{project.title}</h3>
-        <p className="project-desc">{project.description}</p>
+        <h3 className="project-name">{project.title}</h3>
+        <p className="project-summary">{project.description}</p>
+        <p className="project-stack-line">{project.tech.join("  ·  ")}</p>
 
-        <div className="project-tech" aria-label="Technologies used">
-          {project.tech.map((item) => (
-            <span key={item}>{item}</span>
-          ))}
-        </div>
-
-        <div className="project-links">
-          {project.githubUrl && (
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="pf-btn pf-btn-secondary pf-btn-sm"
-            >
-              <FaGithub size={14} />
-              <span>GitHub</span>
-            </a>
-          )}
+        <div className="project-actions">
           {project.liveUrl && (
             <a
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="pf-btn pf-btn-primary pf-btn-sm"
+              className="btn btn-solid btn-sm"
             >
-              <span>Live Demo</span>
-              <FaExternalLinkAlt size={11} />
+              <span>Live site</span>
+              <FiArrowUpRight size={14} />
             </a>
           )}
-          {project.note && !project.githubUrl && (
-            <span className="project-note">{project.note}</span>
+          {project.githubUrl && (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-link"
+            >
+              <FaGithub size={14} />
+              <span>Source code</span>
+            </a>
+          )}
+          {!project.githubUrl && project.note && (
+            <span className="project-status-note">{project.note}</span>
           )}
         </div>
       </div>

@@ -5,59 +5,42 @@ import { PROFILE } from "../../data/portfolioData";
 
 function AboutSection() {
   return (
-    <section id="about" className="pf-section">
-      <div className="pf-container">
+    <section id="about" className="band">
+      <div className="wrap">
         <Reveal>
-          <div className="section-header">
-            <span className="section-eyebrow">01 / About</span>
-            <h2 className="section-title">
-              Engineering with <span className="text-accent">clarity &amp; scale</span> in mind.
+          <div className="band-head">
+            <span className="band-label">About</span>
+            <h2 className="band-title">
+              Background &amp; <em>focus</em>
             </h2>
           </div>
         </Reveal>
 
-        <div className="about-grid">
-          <Reveal delay={80} className="about-copy">
-            {PROFILE.aboutParagraphs.map((paragraph, i) => (
-              <p key={i}>{paragraph}</p>
-            ))}
-
-            <blockquote className="about-quote">&ldquo;{PROFILE.quote}&rdquo;</blockquote>
-
-            <div className="about-interests">
-              <span className="about-interests-label">Beyond code:</span>
-              {PROFILE.interests.map((interest) => (
-                <span key={interest} className="pf-chip">
-                  {interest}
-                </span>
-              ))}
-            </div>
-          </Reveal>
-
-          <Reveal delay={160}>
-            <figure className="about-portrait-frame" style={{ margin: 0 }}>
-              <img
-                src={portraitImg}
-                alt="Portrait of Pratush Raj"
-                loading="lazy"
-              />
-              <figcaption className="about-portrait-caption">
-                <div>
-                  <div className="about-portrait-name">{PROFILE.fullName}</div>
-                  <div className="about-portrait-meta">B.Tech CSE · Cloud Minor</div>
-                </div>
-                <span className="pf-chip">2023–2027</span>
+        <Reveal delay={50}>
+          <div className="about-layout">
+            <figure className="portrait-box">
+              <img src={portraitImg} alt="Pratush Raj" loading="lazy" />
+              <figcaption className="portrait-meta">
+                <span>{PROFILE.fullName}</span>
+                <span>2023–2027</span>
               </figcaption>
             </figure>
-          </Reveal>
-        </div>
 
-        <Reveal delay={200}>
-          <div className="stats-strip" aria-label="Key milestones">
+            <div className="about-prose">
+              {PROFILE.aboutParagraphs.map((text, i) => (
+                <p key={i}>{text}</p>
+              ))}
+              <blockquote className="about-quote">&ldquo;{PROFILE.quote}&rdquo;</blockquote>
+            </div>
+          </div>
+        </Reveal>
+
+        <Reveal delay={90}>
+          <div className="facts-bar" aria-label="Highlights">
             {PROFILE.highlights.map((item) => (
-              <div key={item.label} className="stat-item">
-                <span className="stat-value text-accent">{item.value}</span>
-                <span className="stat-label">{item.label}</span>
+              <div key={item.label} className="fact-cell">
+                <span className="fact-num">{item.value}</span>
+                <span className="fact-text">{item.label}</span>
               </div>
             ))}
           </div>
