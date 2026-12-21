@@ -46,7 +46,7 @@ function Timeline() {
 
               {EDUCATION_TIMELINE.map((item) => (
                 <article key={item.role} className="v-item">
-                  <span className="v-dot violet" aria-hidden="true" />
+                  <span className="v-dot subtle" aria-hidden="true" />
                   <div className="v-top">
                     <span className="v-role">{item.role}</span>
                     <span className="v-date">{item.period}</span>
@@ -75,7 +75,7 @@ function Timeline() {
               ))}
 
               {ACHIEVEMENTS.map((item) => (
-                <article key={item.title} className="cert-card secondary">
+                <article key={item.title} className="cert-card">
                   <div className="cert-meta">
                     <span>{item.issuer}</span>
                     <span>{item.date}</span>

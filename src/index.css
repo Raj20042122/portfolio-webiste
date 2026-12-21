@@ -1,22 +1,21 @@
 :root {
-  /* RAJ.DEV — Graphite / Electric Cyan / Premium Minimal */
-  --bg: #101722;
-  --bg-alt: #141e2b;
-  --card: #182333;
-  --elevated: #1d2a3a;
+  /* RAJ.DEV — Midnight Navy + Electric Blue */
+  --bg: #0b1020;
+  --bg-alt: #151d35;
+  --card: #111a2c;
+  --elevated: #192440;
+  --border: #283653;
+  --border-hover: #3b4f78;
 
-  --cyan: #54d6e8;
-  --cyan-soft: rgba(84, 214, 232, 0.11);
-  --cyan-border: rgba(84, 214, 232, 0.34);
-  --violet: #a78bfa;
-  --violet-soft: rgba(167, 139, 250, 0.11);
-  --violet-border: rgba(167, 139, 250, 0.3);
+  --accent: #4f8cff;
+  --accent-hover: #6aa0ff;
+  --accent-soft: rgba(79, 140, 255, 0.12);
+  --accent-glow: rgba(79, 140, 255, 0.15);
+  --accent-border: rgba(79, 140, 255, 0.42);
 
-  --ink: #f4f7fb;
-  --ink-secondary: #9baabd;
-  --ink-muted: #758398;
-  --border: #293647;
-  --border-hover: #3b4e66;
+  --ink: #f3f6ff;
+  --ink-secondary: #8996b5;
+  --ink-muted: #64738f;
   --success: #42d6a4;
 
   --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -51,12 +50,11 @@ body {
   font-size: 15px;
   line-height: 1.64;
   color: var(--ink);
-  background: var(--bg);
-  background-image: radial-gradient(
-    ellipse 72% 38% at 50% -4%,
-    rgba(84, 214, 232, 0.08),
-    transparent 68%
-  );
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 68% 36% at 18% -4%, rgba(79, 140, 255, 0.14), transparent 64%),
+    radial-gradient(ellipse 56% 32% at 86% 18%, rgba(79, 140, 255, 0.08), transparent 68%),
+    linear-gradient(180deg, #0b1020 0%, #0e1529 52%, #0b1020 100%);
   background-repeat: no-repeat;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -64,8 +62,8 @@ body {
 }
 
 ::selection {
-  background: rgba(84, 214, 232, 0.25);
-  color: #f4f7fb;
+  background: rgba(79, 140, 255, 0.28);
+  color: #f3f6ff;
 }
 
 h1,
@@ -96,7 +94,7 @@ textarea {
 }
 
 :focus-visible {
-  outline: 2px solid var(--cyan);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 5px;
 }
@@ -110,12 +108,12 @@ textarea {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2b3a4e;
+  background: #283653;
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3d526d;
+  background: #3b4f78;
 }
 
 @media (prefers-reduced-motion: reduce) {

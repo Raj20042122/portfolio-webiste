@@ -27,7 +27,7 @@ function BusBookingMock({ imageAlt }) {
             }}
           >
             <span>SEAT MAP</span>
-            <span style={{ color: "var(--cyan)" }}>2 SELECTED</span>
+            <span style={{ color: "var(--accent)" }}>2 SELECTED</span>
           </div>
           <div className="seat-rows">
             <span className="seat is-booked" />
@@ -53,7 +53,7 @@ function BusBookingMock({ imageAlt }) {
             }}
           >
             <span>■ Free</span>
-            <span style={{ color: "var(--cyan)" }}>■ Selected</span>
+            <span style={{ color: "var(--accent)" }}>■ Selected</span>
             <span style={{ opacity: 0.55 }}>■ Booked</span>
           </div>
         </div>
@@ -94,7 +94,7 @@ function JobTrackerMock({ imageAlt }) {
         <div className="k-col">
           <div className="k-col-head">
             <span>Applied</span>
-            <span className="k-dot" style={{ background: "#758398" }} />
+            <span className="k-dot" style={{ background: "#64738f" }} />
           </div>
           <div className="k-card">Frontend Dev</div>
           <div className="k-card">Resume Check</div>
@@ -103,7 +103,7 @@ function JobTrackerMock({ imageAlt }) {
         <div className="k-col">
           <div className="k-col-head">
             <span>Interview</span>
-            <span className="k-dot" style={{ background: "#54d6e8" }} />
+            <span className="k-dot" style={{ background: "#4f8cff" }} />
           </div>
           <div className="k-card accent">SDE Intern</div>
           <div className="k-card">Tech Round</div>

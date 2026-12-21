@@ -15,10 +15,10 @@ export const PROFILE = {
   githubUrl: "https://github.com/Raj20042122",
   linkedinUrl: "https://www.linkedin.com/in/pratush-raj/",
   roles: [
-    "APIs & Microservices",
-    "React.js & Full-Stack",
-    "Cloud & DevOps Automation",
-    "Backend Engineering",
+    "Backend Engineering / APIs / Microservices",
+    "React.js & Full-Stack Engineering",
+    "Cloud Infrastructure & AWS",
+    "DevOps & CI/CD Automation",
   ],
   heroSummary:
     "Final-year Computer Science student building responsive React.js apps, REST APIs with FastAPI and Node.js, and containerized deployments on AWS EC2 with Docker, Nginx, and GitHub Actions. Microsoft-certified in Azure administration and cloud security.",
@@ -224,7 +224,7 @@ export const PROJECTS = [
     period: "Aug 2025 – Present",
     problem: "Presenting projects, architecture thinking, resume, and live GitHub activity cleanly for recruiters.",
     description:
-      "Personal portfolio built with React, semantic HTML, responsive Graphite + Electric Cyan design system, live GitHub calendar/repo integration, and inline PDF resume preview.",
+      "Personal portfolio built with React, semantic HTML, responsive Midnight Navy + Electric Blue design system, live GitHub calendar/repo integration, and inline PDF resume preview.",
     tech: ["React.js", "React Router", "CSS Design System", "GitHub API"],
     image: portfolioImg,
     imageAlt: "Earlier version screenshot of Raj's personal portfolio website",

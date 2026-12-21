@@ -77,11 +77,11 @@ function Github() {
                 blockMargin={4}
                 fontSize={12}
                 theme={{
-                  level0: "#1d2a3a",
-                  level1: "#1c4a5e",
-                  level2: "#24748a",
-                  level3: "#3aa6bd",
-                  level4: "#54d6e8",
+                  level0: "#192440",
+                  level1: "#1d386b",
+                  level2: "#28519b",
+                  level3: "#3a72d4",
+                  level4: "#4f8cff",
                 }}
               />
             </div>
@@ -100,7 +100,7 @@ function Github() {
               >
                 <div className="repo-top">
                   <span style={{ display: "inline-flex", alignItems: "center", gap: "0.45rem" }}>
-                    <FiBook size={14} style={{ color: "var(--cyan)" }} />
+                    <FiBook size={14} style={{ color: "var(--accent)" }} />
                     <span>{repo.name}</span>
                   </span>
                   <FiArrowUpRight size={14} style={{ color: "var(--ink-muted)" }} />

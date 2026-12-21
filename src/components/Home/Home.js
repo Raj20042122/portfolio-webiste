@@ -99,7 +99,7 @@ function Home() {
             </div>
 
             {tab === "overview" ? (
-              <div>
+              <div key="overview" className="panel-view-anim">
                 <div className="portrait-wrap">
                   <img
                     src={portraitImg}
@@ -133,7 +133,7 @@ function Home() {
                 </dl>
               </div>
             ) : (
-              <div className="arch-stack-wrap" role="region" aria-label="Application architecture flow">
+              <div key="architecture" className="arch-stack-wrap panel-view-anim" role="region" aria-label="Application architecture flow">
                 {HERO_ARCH_LAYERS.map((layer, index) => (
                   <React.Fragment key={layer.id}>
                     <button
