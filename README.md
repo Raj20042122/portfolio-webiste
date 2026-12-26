@@ -15,7 +15,7 @@
 
 ---
 
-## Hi, I'm Pratush Raj
+## Hi, I'm Raj
 
 Final-year B.Tech Computer Science Engineering student at **Lovely Professional University (2023–2027)** focused on **Backend Engineering, Full-Stack Web Development, Cloud Infrastructure, and DevOps Automation**.
 

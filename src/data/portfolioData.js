@@ -5,12 +5,12 @@ import portfolioImg from "../Assets/Projects/portfolio.png";
 
 export const PROFILE = {
   name: "Raj",
-  fullName: "Pratush Raj",
+  fullName: "Raj",
   location: "India · IST",
   educationTag: "B.Tech Computer Science Engineering '27",
   status: "Available for Software Engineering & DevOps roles",
   email: "pratushraj875@gmail.com",
-  phone: "+91 9905099241",
+  phone: "+91 99XXXXXX41",
   githubUsername: "Raj20042122",
   githubUrl: "https://github.com/Raj20042122",
   linkedinUrl: "https://www.linkedin.com/in/pratush-raj/",
