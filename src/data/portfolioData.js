@@ -135,7 +135,7 @@ export const PROJECTS = [
     index: "01",
     category: "Cloud & DevOps",
     featured: true,
-    title: "Bus Booking Platform",
+    title: "AUVORA — Bus Booking Platform",
     period: "Nov 2026",
     problem: "Preventing duplicate seat bookings under concurrent passenger requests.",
     description:
@@ -144,9 +144,8 @@ export const PROJECTS = [
     image: null,
     previewType: "bus-booking",
     imageAlt: "Bus Booking Platform seat selection and containerized deployment architecture preview",
-    githubUrl: null,
-    liveUrl: null,
-    note: "Source link available on request",
+    githubUrl: "https://github.com/Raj20042122/auvora-bus-booking-platform",
+    liveUrl: "https://auvora-bus-booking-platform.vercel.app/",
   },
   {
     id: "eventviewz",
@@ -170,7 +169,7 @@ export const PROJECTS = [
     index: "03",
     category: "Backend Engineering",
     featured: true,
-    title: "Job Application Tracker",
+    title: "Job Application Tracker & ATS Analyzer",
     period: "Aug 2025",
     problem: "Keeping multi-stage job applications, notes, and resume feedback in one secure workflow.",
     description:
@@ -179,9 +178,8 @@ export const PROJECTS = [
     image: null,
     previewType: "job-tracker",
     imageAlt: "Job Application Tracker Kanban pipeline mockup preview",
-    githubUrl: null,
-    liveUrl: null,
-    note: "Source link available on request",
+    githubUrl: "https://github.com/Raj20042122/Job_application_tracker",
+    liveUrl: "https://job-application-tracker-seven-peach.vercel.app",
   },
   {
     id: "ums",
@@ -196,7 +194,7 @@ export const PROJECTS = [
     tech: ["HTML5", "CSS3", "JavaScript", "Responsive UI"],
     image: umsImg,
     imageAlt: "University Management System attendance rings and timetable screenshot",
-    githubUrl: "https://github.com/Raj20042122/Website-UMS.git",
+    githubUrl: "https://github.com/Raj20042122/Website-UMS",
     liveUrl: "https://website-ums.vercel.app/",
   },
   {
@@ -209,10 +207,10 @@ export const PROJECTS = [
     problem: "Making personal expense awareness and budgeting approachable through conversation.",
     description:
       "Interactive conversational assistant interface helping users track spending, review budgeting questions, and stay focused on savings goals.",
-    tech: ["React.js", "JavaScript", "Conversational UI", "Vercel"],
+    tech: ["HTML5", "CSS3", "JavaScript", "Conversational UI", "Vercel"],
     image: chatbotImg,
     imageAlt: "Financial Chatbot dark conversational interface screenshot",
-    githubUrl: "https://github.com/Raj20042122/Website-ChatBot.git",
+    githubUrl: "https://github.com/Raj20042122/Website-ChatBot",
     liveUrl: "https://website-chat-bot-two.vercel.app/",
   },
   {
@@ -228,8 +226,8 @@ export const PROJECTS = [
     tech: ["React.js", "React Router", "CSS Design System", "GitHub API"],
     image: portfolioImg,
     imageAlt: "Earlier version screenshot of Raj's personal portfolio website",
-    githubUrl: "https://github.com/Raj20042122/Website-Portfolio.git",
-    liveUrl: "https://website-portfolio-raj20042122s-projects.vercel.app/",
+    githubUrl: "https://github.com/Raj20042122/portfolio-webiste",
+    liveUrl: "https://portfolio-webiste-tau.vercel.app",
   },
 ];
 
@@ -350,21 +348,24 @@ export const ACHIEVEMENTS = [
 
 export const VERIFIED_REPOS = [
   {
-    name: "Website-UMS",
-    description: "University Management System dashboard for attendance tracking, timetables, and announcements.",
-    language: "JavaScript",
-    url: "https://github.com/Raj20042122/Website-UMS",
+    name: "auvora-bus-booking-platform",
+    description:
+      "Full-stack intercity bus booking platform with FastAPI, React, TypeScript, PostgreSQL concurrency locks, Google OIDC auth, PDF e-tickets, Docker Compose, Nginx & GitHub Actions CI.",
+    language: "Python",
+    url: "https://github.com/Raj20042122/auvora-bus-booking-platform",
   },
   {
-    name: "Website-ChatBot",
-    description: "Interactive personal finance chatbot UI for tracking spending and budgeting goals.",
+    name: "Job_application_tracker",
+    description:
+      "Full-stack MERN job application tracker and ATS-style PDF resume analyzer with JWT & Google OAuth, interview calendar, and Recharts analytics.",
     language: "JavaScript",
-    url: "https://github.com/Raj20042122/Website-ChatBot",
+    url: "https://github.com/Raj20042122/Job_application_tracker",
   },
   {
-    name: "Website-Portfolio",
-    description: "Personal developer portfolio built with React.js and custom design tokens.",
+    name: "portfolio-webiste",
+    description:
+      "Personal developer portfolio built with React, system architecture showcases, live GitHub activity, and inline PDF resume viewer.",
     language: "JavaScript",
-    url: "https://github.com/Raj20042122/Website-Portfolio",
+    url: "https://github.com/Raj20042122/portfolio-webiste",
   },
 ];
